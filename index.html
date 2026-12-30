@@ -1175,16 +1175,35 @@ document.addEventListener('DOMContentLoaded', () => {
             b.className = `py-3.5 px-3 rounded-2xl bg-gradient-to-b ${iv.cls} text-white shadow-md btn-exec flex flex-col items-center justify-center`;
             b.innerHTML = `<span class="font-black text-sm sm:text-base leading-tight">${iv.label}</span><span class="text-[11px] font-bold opacity-90 mt-0.5">${iv.sub}</span>`;
             b.addEventListener('click', () => {
-              state.srs[w.en] = { mastered: iv.label === '熟記', label: iv.label, nextAt: Date.now() + iv.ms };
+              const targetTs = Date.now() + iv.ms;
+              const td = new Date(targetTs);
+              const dueDate = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, '0')}-${String(td.getDate()).padStart(2, '0')}`;
+              state.srs[w.en] = { mastered: iv.label === '熟記', label: iv.label, nextAt: targetTs, dueDate };
               state.coins += 1;
               if (!doneArr.includes(w.en)) doneArr.push(w.en);
               saveState();
-              showToast(`「${w.en}」已排程為 ${iv.label}（${iv.sub}）`, '🧠');
+              showToast(`「${w.en}」已排入 ${iv.ms >= 86400000 ? dueDate + ' (' + iv.sub + ')' : iv.sub} 複習！`, '📅');
               renderStage();
             });
             btnGrid.appendChild(b);
           });
           box.appendChild(cardWrap);
+        }
+
+        // 顯示「已排程的未來複習日期預覽」
+        const scheduled = u.vocab.filter(w => state.srs[w.en] && state.srs[w.en].nextAt > now && state.srs[w.en].dueDate);
+        if (scheduled.length > 0) {
+          const byDate = {};
+          scheduled.forEach(w => {
+            const dKey = state.srs[w.en].dueDate;
+            if (!byDate[dKey]) byDate[dKey] = [];
+            byDate[dKey].push(`${w.en}（${state.srs[w.en].label}）`);
+          });
+          const schedBox = document.createElement('div');
+          schedBox.className = 'max-w-2xl mx-auto mt-5 p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2';
+          schedBox.innerHTML = `<div class="text-xs font-black text-amber-900">📅 即將複習排程（到期當日會自動匯入待複習清單）</div>` +
+            Object.keys(byDate).sort().map(dk => `<div class="text-xs text-slate-700"><span class="font-bold text-amber-800">${dk}</span>：${byDate[dk].join('、')}</div>`).join('');
+          box.appendChild(schedBox);
         }
       }
     } else if (currentStage === 'grammar') {
