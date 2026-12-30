@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GEPT中高級樂園" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>GEPT 中高級挑戰樂園 🏛️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    html {
+      font-size: 18px;
+    }
+    @media (max-width: 640px) {
+      html {
+        font-size: 16.5px;
+      }
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 45%, #334155 100%);
+      min-height: 100vh;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .ivory-card {
+      background: #fdfbf7;
+      color: #1e293b;
+      border: 1px solid #e2d9c8;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.35);
+    }
+    .btn-exec {
+      transition: all 0.16s ease;
+    }
+    .btn-exec:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-exec:active:not(:disabled) { transform: translateY(1px); }
+    .stage-active {
+      border-color: #d97706 !important;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
+      transform: translateY(-2px);
+    }
+    .flip-wrap { perspective: 1000px; }
+    .flip-inner {
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-24 md:pb-10">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-full bg-slate-900 border border-amber-400/60 text-amber-200 font-bold text-sm flex items-center gap-2 shadow-2xl">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Email Bind Modal -->
+  <div id="email-modal" class="fixed inset-0 z-[115] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="ivory-card rounded-3xl p-6 max-w-sm w-full space-y-4">
+      <div class="text-center">
+        <div class="text-4xl mb-1">📧</div>
+        <h3 class="font-black text-lg text-slate-900">綁定姓名與 Email</h3>
+        <p class="text-xs text-slate-500 mt-1">學習紀錄、金幣與記憶曲線排程將依帳號獨立保存於本機。</p>
+      </div>
+      <div id="email-current-status" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 text-center"></div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">姓名 / 暱稱</label>
+          <input id="student-name-input" type="text" placeholder="例如：Alex" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 bg-white text-sm font-bold text-slate-900 outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email 信箱</label>
+          <input id="email-bind-input" type="email" placeholder="例如：alex@example.com" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 bg-white text-sm font-bold text-slate-900 outline-none focus:border-amber-500">
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-unbind-email" type="button" class="hidden px-4 py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-xs btn-exec">登出</button>
+        <button id="btn-cancel-email" type="button" class="flex-1 py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm btn-exec">取消</button>
+        <button id="btn-confirm-email" type="button" class="flex-1 py-2 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm btn-exec">綁定並載入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 px-3 pt-3 sm:px-6">
+    <div class="max-w-5xl mx-auto rounded-3xl px-4 py-3 bg-slate-900/90 backdrop-blur border border-slate-700/80 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div class="flex items-center gap-3">
+        <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-2xl shadow-lg">
+          🏛️
+          <span id="user-level-badge" class="absolute -bottom-1 -right-1 bg-slate-950 text-amber-300 text-xs font-black rounded-full w-5 h-5 flex items-center justify-center border border-amber-400">1</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-black text-base sm:text-lg text-amber-50 leading-tight">GEPT 中高級挑戰樂園</h1>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold hidden sm:inline">B2–C1 學院版</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5 text-xs font-bold text-slate-400">
+            <span id="streak-badge" class="bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full border border-slate-700">🔥 連續 1 天</span>
+            <span class="hidden sm:inline">GEPT High-Intermediate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-open-email" type="button" class="flex items-center gap-1 bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-full border border-slate-600 font-bold text-slate-200 text-xs btn-exec">
+          <span>📧</span><span id="email-badge-text">登入 / 綁定</span>
+        </button>
+        <div class="flex items-center gap-1 bg-amber-500/20 px-3 py-1.5 rounded-full border border-amber-400/40 font-black text-amber-300 text-xs sm:text-sm">
+          <span>🪙</span><span id="stat-coins">0</span>
+        </div>
+        <button id="btn-speed" type="button" class="flex items-center gap-1 bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-full border border-slate-600 font-bold text-slate-200 text-xs btn-exec">
+          <span>🔊</span><span id="speed-label">正常</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop Nav -->
+  <nav class="max-w-5xl mx-auto px-3 sm:px-6 mt-4 hidden md:flex items-center gap-2">
+    <button data-tab="home" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-exec bg-amber-600 text-white">🏛️ 今日挑戰</button>
+    <button data-tab="library" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-exec bg-slate-800 text-slate-200 border border-slate-700">📚 故事書庫</button>
+    <button data-tab="resources" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-exec bg-slate-800 text-slate-200 border border-slate-700">🌐 免費資源庫</button>
+    <button data-tab="rewards" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-exec bg-slate-800 text-slate-200 border border-slate-700">🎁 金幣兌換</button>
+    <button data-tab="backup" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-exec bg-slate-800 text-slate-200 border border-slate-700">💾 備份還原</button>
+  </nav>
+
+  <!-- Main -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 mt-4">
+
+    <!-- TAB: HOME -->
+    <section id="tab-home" class="space-y-4">
+      <!-- 每日任務追蹤與自動產生新內容 -->
+      <div id="daily-quest-card" class="rounded-3xl p-4 border-2 border-amber-400/70 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎯</span>
+            <div>
+              <div class="font-bold text-sm text-amber-300">今日任務：<span id="quest-date-label"></span>（第 <span id="quest-round-num">1</span> 組）</div>
+              <div class="text-[11px] text-slate-300">完成「單字・文法・閱讀・聽力」4 項任務後，系統會自動記錄於當日日誌並產生下一組新內容！</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-toggle-daily-log" type="button" class="px-3 py-1.5 rounded-full bg-slate-700 hover:bg-slate-600 text-amber-200 border border-amber-400/40 text-xs font-bold btn-exec">📅 每日紀錄</button>
+            <button id="btn-next-daily-set" type="button" class="px-3.5 py-1.5 rounded-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold btn-exec">🔄 立即換一組新任務</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
+          <div id="q-chip-vocab" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-between"><span>📘 單字</span><span>未完成</span></div>
+          <div id="q-chip-grammar" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-between"><span>✒️ 文法</span><span>未完成</span></div>
+          <div id="q-chip-reading" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-between"><span>📰 閱讀</span><span>未完成</span></div>
+          <div id="q-chip-listening" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-between"><span>🎧 聽力</span><span>未完成</span></div>
+        </div>
+        <div id="daily-log-panel" class="hidden mt-3 pt-3 border-t border-slate-700/80 space-y-2">
+          <div class="text-xs font-bold text-amber-300">📖 每日任務完成紀錄</div>
+          <div id="daily-log-list" class="max-h-48 overflow-y-auto space-y-1.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- 主題切換 -->
+      <div class="ivory-card rounded-3xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-black text-slate-900 flex items-center gap-2 text-base sm:text-lg">
+            <span>📚</span> 選擇中高級核心主題
+          </h2>
+          <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">含學術字彙 L1–L10</span>
+        </div>
+        <div id="unit-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- 關卡區 -->
+      <div class="ivory-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 id="current-unit-title" class="font-black text-lg sm:text-xl text-slate-900">學術與邏輯推理</h3>
+            <p id="current-unit-subtitle" class="text-xs sm:text-sm text-slate-500 font-medium">點擊下方關卡開始挑戰 B2–C1 字彙、長文閱讀與聽力精聽。</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-bold text-slate-700">單字熟悉：<span id="unit-prog-text">0/0</span></span>
+            <div class="w-36 sm:w-44 h-2.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+              <div id="unit-prog-bar" class="h-full bg-gradient-to-r from-amber-500 to-amber-700 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 mb-5">
+          <button data-stage="vocab" class="stage-btn p-3 rounded-2xl border-2 text-left btn-exec bg-slate-50 border-slate-200">
+            <div class="text-2xl">📘</div>
+            <div class="font-black text-slate-900 mt-1 text-sm">字彙研習室</div>
+            <div class="text-[11px] text-slate-500">翻卡・測驗・記憶曲線</div>
+          </button>
+          <button data-stage="grammar" class="stage-btn p-3 rounded-2xl border-2 text-left btn-exec bg-slate-50 border-slate-200">
+            <div class="text-2xl">✒️</div>
+            <div class="font-black text-slate-900 mt-1 text-sm">進階文法</div>
+            <div class="text-[11px] text-slate-500">結構與搭配詞</div>
+          </button>
+          <button data-stage="reading" class="stage-btn p-3 rounded-2xl border-2 text-left btn-exec bg-slate-50 border-slate-200">
+            <div class="text-2xl">📰</div>
+            <div class="font-black text-slate-900 mt-1 text-sm">閱讀理解</div>
+            <div class="text-[11px] text-slate-500">B2/C1 長文推論</div>
+          </button>
+          <button data-stage="listening" class="stage-btn p-3 rounded-2xl border-2 text-left btn-exec bg-slate-50 border-slate-200">
+            <div class="text-2xl">🎧</div>
+            <div class="font-black text-slate-900 mt-1 text-sm">聽力精聽</div>
+            <div class="text-[11px] text-slate-500">獨白仿真＋暫停控制</div>
+          </button>
+          <button data-stage="review" class="stage-btn p-3 rounded-2xl border-2 text-left btn-exec bg-slate-50 border-slate-200">
+            <div class="text-2xl">👾</div>
+            <div class="font-black text-slate-900 mt-1 text-sm">錯題複習</div>
+            <div class="text-[11px] text-slate-500">清空待複習項目</div>
+          </button>
+        </div>
+
+        <div id="stage-content" class="pt-4 border-t border-slate-200"></div>
+      </div>
+
+      <!-- 當週書櫃學習區 -->
+      <div id="home-library-card" class="ivory-card rounded-3xl p-4 sm:p-6 border-2 border-amber-500/70">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-black text-base sm:text-lg text-slate-900 flex items-center gap-2">
+              <span>📚</span> 當週書櫃學習
+              <span id="home-lib-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">槽位 0/2</span>
+            </h3>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">從故事書庫匯入的單字會自動分成七天（週一～週日），完成後可切換至下週書櫃！</p>
+          </div>
+          <button id="btn-home-goto-lib" type="button" class="px-3.5 py-1.5 rounded-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold btn-exec">📂 管理書櫃 (最多2本)</button>
+        </div>
+        <div id="home-lib-body" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB: STORY LIBRARY -->
+    <section id="tab-library" class="hidden space-y-5">
+      <div class="ivory-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-black text-xl text-slate-900 flex items-center gap-2"><span>📚</span> 故事書庫（課外書 PDF 與音檔匯入區）</h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">可匯入英文小說、新聞雜誌 PDF 與 MP3/M4A 音檔，系統會自動建立資料夾並支援辨識中高級單字！</p>
+          </div>
+          <button id="btn-toggle-import" type="button" class="px-4 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-sm btn-exec">+ 匯入新課外書</button>
+        </div>
+
+        <div id="import-panel" class="mb-5 p-4 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">1. 選擇 PDF 課外書（可多選）</label>
+              <label class="block text-center py-2 px-3 rounded-xl bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 text-xs font-bold cursor-pointer btn-exec">
+                💻 選擇 PDF 檔案
+                <input id="library-pdf-input" type="file" multiple accept=".pdf,application/pdf" class="hidden">
+              </label>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">2. 選擇 MP3/M4A 音檔（可多選）</label>
+              <label class="block text-center py-2 px-3 rounded-xl bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 text-xs font-bold cursor-pointer btn-exec">
+                💻 選擇音檔
+                <input id="library-audio-input" type="file" multiple accept="audio/*" class="hidden">
+              </label>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">3. 指定書櫃資料夾名稱（可留空）</label>
+              <input id="library-folder-override" type="text" placeholder="留空＝自動以檔名命名" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm outline-none focus:border-amber-500">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="import-preview-text" class="text-xs font-bold text-slate-600">尚未選擇檔案（可只選 PDF、只選音檔，或兩者一起匯入到同一資料夾）</span>
+            <div class="flex gap-2">
+              <button id="btn-cancel-import" type="button" class="px-4 py-1.5 rounded-xl bg-white text-slate-500 border border-slate-200 text-xs font-bold">收起</button>
+              <button id="btn-confirm-import" type="button" class="px-5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold btn-exec">✨ 匯入到同一資料夾</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="library-folders" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <!-- 我的單字書 -->
+        <div id="wordbook-panel" class="mt-5 p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-black text-slate-900 text-base flex items-center gap-2">
+                <span>📒</span> 我的單字書
+                <span id="wordbook-count" class="text-xs font-black px-2.5 py-0.5 rounded-full bg-white text-amber-800 border border-amber-200">0 個單字</span>
+              </h3>
+              <p class="text-xs text-slate-500">從故事書庫辨識匯入的單字會保存在這裡，並自動分配到首頁「當週書櫃學習（七天）」！</p>
+            </div>
+            <button id="btn-toggle-wordbook" type="button" class="px-3.5 py-1.5 rounded-full bg-white text-slate-700 text-xs font-bold border border-slate-300 btn-exec">展開／收起</button>
+          </div>
+          <div id="wordbook-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <div id="library-viewer" class="hidden ivory-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h3 id="viewer-folder-title" class="font-black text-lg text-slate-900">📁 書櫃資料夾</h3>
+            <p class="text-xs text-slate-500 font-bold mt-0.5">點擊下方檔案即可播放音檔或開啟 PDF 閱讀</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-viewer-done" type="button" class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white font-bold text-xs btn-exec">✅ 讀完領獎勵 (+2🪙)</button>
+            <button id="btn-close-viewer" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">關閉</button>
+          </div>
+        </div>
+        <div id="viewer-audio-list" class="space-y-2.5"></div>
+        <div id="viewer-pdf-list" class="space-y-3"></div>
+        <div id="viewer-gept-scanner" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB: FREE RESOURCES -->
+    <section id="tab-resources" class="hidden space-y-4">
+      <div class="ivory-card rounded-3xl p-5 sm:p-6">
+        <h2 class="font-black text-xl text-slate-900 mb-1">🌐 中高級免費線上學習資源</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mb-4">精選適合 GEPT 中高級（B2–C1）備考的免費閱讀與聽力平台：</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <a href="https://test-english.com/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 transition block">
+            <div class="font-black text-slate-900">📝 Test-English (B2 / C1)</div>
+            <p class="text-xs text-slate-600 mt-1">完整的文法、閱讀、聽力分級測驗與詳細解析。</p>
+          </a>
+          <a href="https://english-practice.net/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 transition block">
+            <div class="font-black text-slate-900">🎯 English Practice</div>
+            <p class="text-xs text-slate-600 mt-1">免費聽說讀寫與字彙練習題庫，涵蓋 B2 進階級數。</p>
+          </a>
+          <a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 transition block">
+            <div class="font-black text-slate-900">📚 British Council LearnEnglish</div>
+            <p class="text-xs text-slate-600 mt-1">英國文化協會 B2/C1 商業與學術英文聽讀資源。</p>
+          </a>
+          <a href="https://learningenglish.voanews.com/p/5610.html" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 transition block">
+            <div class="font-black text-slate-900">📰 VOA Learning English (Advanced)</div>
+            <p class="text-xs text-slate-600 mt-1">進階新聞英文閱讀＋美式原音朗讀，強化長文理解。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: REWARDS -->
+    <section id="tab-rewards" class="hidden space-y-4">
+      <div class="ivory-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-black text-xl text-slate-900">🎁 金幣兌換獎勵</h2>
+          <span class="font-black text-amber-700 bg-amber-100 px-3 py-1 rounded-full text-sm">持有：<span id="shop-coins">0</span> 🪙</span>
+        </div>
+        <div id="reward-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB: BACKUP -->
+    <section id="tab-backup" class="hidden space-y-4">
+      <div class="ivory-card rounded-3xl p-5 sm:p-6">
+        <h3 class="font-black text-lg text-slate-900 mb-1">資料備份與跨裝置還原</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mb-4">進度、金幣與記憶曲線排程皆儲存在瀏覽器中，也可匯出 JSON 檔手動備份轉移。</p>
+        <div class="flex flex-wrap gap-3">
+          <button id="btn-export-json" type="button" class="flex items-center gap-2 py-2.5 px-5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold btn-exec text-sm">↓ 匯出備份 (JSON)</button>
+          <label class="flex items-center gap-2 py-2.5 px-5 rounded-full bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-800 font-bold btn-exec text-sm cursor-pointer">
+            ↑ 匯入還原
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden">
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Nav -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 px-3 pb-3">
+    <div class="rounded-3xl bg-slate-900/95 border border-slate-700 flex justify-around py-2 px-1 shadow-2xl">
+      <button data-tab="home" class="nav-m-btn flex flex-col items-center px-2 py-1 text-amber-400 font-bold text-[11px]"><span class="text-lg">🏛️</span>挑戰</button>
+      <button data-tab="library" class="nav-m-btn flex flex-col items-center px-2 py-1 text-slate-400 font-bold text-[11px]"><span class="text-lg">📚</span>書庫</button>
+      <button data-tab="resources" class="nav-m-btn flex flex-col items-center px-2 py-1 text-slate-400 font-bold text-[11px]"><span class="text-lg">🌐</span>資源</button>
+      <button data-tab="rewards" class="nav-m-btn flex flex-col items-center px-2 py-1 text-slate-400 font-bold text-[11px]"><span class="text-lg">🎁</span>兌換</button>
+      <button data-tab="backup" class="nav-m-btn flex flex-col items-center px-2 py-1 text-slate-400 font-bold text-[11px]"><span class="text-lg">💾</span>備份</button>
+    </div>
+  </nav>
+
+  <!-- 右下角浮動快捷鈕 -->
+  <button id="btn-float-top" type="button" class="fixed bottom-20 md:bottom-6 right-4 z-40 px-3.5 py-2 rounded-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-black shadow-lg btn-exec">
+    ⬆️ 回到上方
+  </button>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const HI_UNITS = {
+    academic: {
+      label: '🎓 學術與推理',
+      title: '主題 1：學術研究、論證與邏輯推理',
+      subtitle: '精選自 GEPT_High-Intermediate.pdf（含學術字彙 L1–L10）',
+      vocab: [
+        { en: 'abstract', pos: 'adj./n.', zh: '抽象的；摘要', lv: 'L6' },
+        { en: 'acknowledge', pos: 'v.', zh: '承認、致意、感謝', lv: '中高級 L6' },
+        { en: 'ambiguous', pos: 'adj.', zh: '模稜兩可的', lv: '中高級 L8' },
+        { en: 'analogy', pos: 'n.', zh: '類比、比喻', lv: '中高級 L9' },
+        { en: 'arbitrary', pos: 'adj.', zh: '武斷的、專制的', lv: '中高級 L8' },
+        { en: 'ascertain', pos: 'v.', zh: '查明、弄清', lv: '中高級' },
+        { en: 'assert', pos: 'v.', zh: '堅稱、維護', lv: '中高級' },
+        { en: 'assess', pos: 'v.', zh: '評價、估算', lv: '中高級 L1' },
+        { en: 'coherent', pos: 'adj.', zh: '連貫的、條理清晰的', lv: '中高級 L9' },
+        { en: 'comprehensive', pos: 'adj.', zh: '詳盡的、全面的', lv: '中高級 L7' },
+        { en: 'concede', pos: 'v.', zh: '承認、讓步', lv: '中高級' },
+        { en: 'criterion', pos: 'n.', zh: '標準、準則', lv: '中高級 L3' },
+        { en: 'deduce', pos: 'v.', zh: '推論、演繹', lv: '中高級 L3' },
+        { en: 'empirical', pos: 'adj.', zh: '實證的、經驗的', lv: '中高級 L7' },
+        { en: 'hypothesis', pos: 'n.', zh: '假設', lv: '中高級 L4' },
+        { en: 'paradox', pos: 'n.', zh: '悖論、矛盾', lv: '中高級' },
+        { en: 'plausible', pos: 'adj.', zh: '有道理的、可信的', lv: '中高級' },
+        { en: 'rigorous', pos: 'adj.', zh: '嚴格的、嚴密的', lv: '中高級' },
+        { en: 'verify', pos: 'v.', zh: '核實、證明', lv: '中高級' }
+      ],
+      grammar: [
+        { q: 'The committee must ___ whether the evidence is authentic before issuing a verdict.', options: ['ascertain', 'abolish', 'alleviate'], ans: 'ascertain', hint: 'ascertain = 查明、弄清。' },
+        { q: 'His argument was rejected because it lacked ___ support and relied on ambiguous claims.', options: ['empirical', 'arbitrary', 'cynical'], ans: 'empirical', hint: 'empirical support = 實證支持。' },
+        { q: 'Notwithstanding the initial setback, the researchers remained ___ to verify their hypothesis.', options: ['persistent', 'negligible', 'obsolete'], ans: 'persistent', hint: 'persistent = 堅持不懈的。' }
+      ],
+      readingTitle: 'Evaluating Evidence in Scientific Inquiry',
+      story: 'In rigorous academic research, distinguishing between a plausible hypothesis and an empirical fact is imperative. Scholars must carefully assess incoming data, verify sources, and avoid drawing arbitrary conclusions from ambiguous findings. When unexpected discrepancies emerge, scientists do not conceal them; instead, they revise their theoretical frameworks and acknowledge limitations transparently. Ultimately, scientific progress relies on coherent reasoning and peer scrutiny.',
+      questions: [
+        {
+          q: 'What should scientists do when unexpected discrepancies emerge?',
+          options: [
+            'They should revise their theoretical frameworks and acknowledge the limitations of their study transparently.',
+            'They should conceal all contradictory data so that their original hypothesis appears completely flawless.',
+            'They should draw arbitrary conclusions based solely on personal intuition rather than verified evidence.',
+            'They should immediately abandon peer scrutiny and publish their unverified results to the general public.'
+          ],
+          ans: 'They should revise their theoretical frameworks and acknowledge the limitations of their study transparently.'
+        },
+        {
+          q: 'According to the passage, what does scientific progress rely on?',
+          options: [
+            'It relies heavily on coherent logical reasoning and rigorous peer scrutiny within the academic community.',
+            'It relies on avoiding all new hypotheses and strictly repeating experiments from previous decades.',
+            'It relies on ignoring ambiguous findings whenever they fail to support the expected research outcome.',
+            'It relies on keeping research data strictly confidential so other scholars cannot verify the sources.'
+          ],
+          ans: 'It relies heavily on coherent logical reasoning and rigorous peer scrutiny within the academic community.'
+        }
+      ],
+      listening: [
+        {
+          q: 'According to the speaker, what is imperative in academic research?',
+          options: [
+            'Carefully distinguishing between a plausible hypothesis and a verified empirical fact.',
+            'Publishing preliminary findings immediately without waiting for any source verification.',
+            'Relying solely on ambiguous claims and personal opinions to persuade the audience.',
+            'Concealing unexpected discrepancies to protect the reputation of the research institute.'
+          ],
+          ans: 'Carefully distinguishing between a plausible hypothesis and a verified empirical fact.'
+        },
+        {
+          q: 'What role does peer scrutiny play in the scientific process?',
+          options: [
+            'It serves as a fundamental mechanism that supports and drives genuine scientific progress.',
+            'It permanently delays all meaningful discoveries and discourages innovative hypotheses.',
+            'It completely replaces the necessity for gathering accurate and verifiable empirical data.',
+            'It allows scholars to draw arbitrary conclusions without needing to justify their methods.'
+          ],
+          ans: 'It serves as a fundamental mechanism that supports and drives genuine scientific progress.'
+        }
+      ]
+    },
+    politics: {
+      label: '🏛️ 政治與法制',
+      title: '主題 2：政治、法律與公共治理',
+      subtitle: '中高級新聞與社論常用字彙',
+      vocab: [
+        { en: 'abolish', pos: 'v.', zh: '廢除', lv: '中高級' },
+        { en: 'advocate', pos: 'n./v.', zh: '提倡者；擁護', lv: '中高級 L7' },
+        { en: 'allege', pos: 'v.', zh: '指控(未證實)', lv: '中高級' },
+        { en: 'amend', pos: 'v.', zh: '修訂、修正', lv: '中高級 L5' },
+        { en: 'autonomous', pos: 'adj.', zh: '自治的、自主的', lv: '中高級' },
+        { en: 'bureaucracy', pos: 'n.', zh: '官僚體制', lv: '中高級' },
+        { en: 'consensus', pos: 'n.', zh: '共識', lv: '中高級 L3' },
+        { en: 'enact', pos: 'v.', zh: '制定、頒布', lv: '中高級' },
+        { en: 'legislation', pos: 'n.', zh: '法規、法律', lv: '中高級' },
+        { en: 'legitimate', pos: 'adj.', zh: '正當合理的；合法的', lv: '中高級' },
+        { en: 'obligation', pos: 'n.', zh: '義務、職責', lv: '中高級' },
+        { en: 'regime', pos: 'n.', zh: '政權、制度', lv: '中高級 L4' }
+      ],
+      grammar: [
+        { q: 'After months of intense debate, lawmakers finally reached a ___ to amend the bill.', options: ['consensus', 'dilemma', 'bias'], ans: 'consensus', hint: 'reach a consensus = 達成共識。' },
+        { q: 'The parliament voted to ___ the outdated regulation.', options: ['abolish', 'simulate', 'fluctuate'], ans: 'abolish', hint: 'abolish = 廢除(法律/制度)。' }
+      ],
+      readingTitle: 'Modernizing Public Legislation',
+      story: 'As digital technologies reshape commerce and privacy, governments face the urgent task of enacting legitimate legislation. Lawmakers must balance public safety with individual autonomy, often consulting legal scholars and civic advocates to achieve a broad consensus. Outdated regulations that fail to address modern realities are gradually amended or abolished, ensuring that democratic institutions remain transparent and accountable.',
+      questions: [
+        {
+          q: 'Why do governments need to amend or abolish outdated regulations?',
+          options: [
+            'Because those regulations no longer effectively address the complex realities of the modern digital era.',
+            'Because lawmakers want to reduce public transparency and limit accountability in democratic institutions.',
+            'Because governments intend to completely eliminate individual autonomy in favor of strict state control.',
+            'Because legal scholars and civic advocates generally refuse to participate in drafting new legislation.'
+          ],
+          ans: 'Because those regulations no longer effectively address the complex realities of the modern digital era.'
+        }
+      ],
+      listening: [
+        {
+          q: 'Who do lawmakers often consult to achieve a broad consensus on legislation?',
+          options: [
+            'They frequently consult experienced legal scholars and dedicated civic advocates before enacting laws.',
+            'They exclusively consult commercial software vendors who profit from unregulated digital commerce.',
+            'They primarily consult private international tourists who are unfamiliar with local regulations.',
+            'They avoid consulting outside experts in order to pass legislation without any public debate.'
+          ],
+          ans: 'They frequently consult experienced legal scholars and dedicated civic advocates before enacting laws.'
+        }
+      ]
+    },
+    business: {
+      label: '💼 商業與經濟',
+      title: '主題 3：商業策略、經濟與財務',
+      subtitle: 'GEPT 中高級／多益高頻商務字彙',
+      vocab: [
+        { en: 'accelerate', pos: 'v.', zh: '加速', lv: '中高級' },
+        { en: 'accumulate', pos: 'v.', zh: '累積', lv: '中高級 L8' },
+        { en: 'allocate', pos: 'v.', zh: '分配、調撥', lv: '中高級 L6' },
+        { en: 'commodity', pos: 'n.', zh: '商品、貨物', lv: '中高級 L8' },
+        { en: 'compensate', pos: 'v.', zh: '賠償、彌補', lv: '中高級 L3' },
+        { en: 'entrepreneur', pos: 'n.', zh: '企業家、創業者', lv: '中高級' },
+        { en: 'fluctuate', pos: 'v.', zh: '波動、變動', lv: '中高級 L8' },
+        { en: 'incentive', pos: 'n.', zh: '誘因、鼓勵', lv: '中高級 L6' },
+        { en: 'infrastructure', pos: 'n.', zh: '基礎建設', lv: '中高級 L8' },
+        { en: 'revenue', pos: 'n.', zh: '財政收入、收益', lv: '中高級 L5' },
+        { en: 'subsidy', pos: 'n.', zh: '補貼、補助金', lv: '中高級 L6' },
+        { en: 'transaction', pos: 'n.', zh: '交易', lv: '中高級' }
+      ],
+      grammar: [
+        { q: 'To retain top talent, the corporation introduced a strong financial ___.', options: ['incentive', 'catastrophe', 'prejudice'], ans: 'incentive', hint: 'financial incentive = 財務誘因。' },
+        { q: 'Global commodity prices continue to ___ due to supply chain constraints.', options: ['fluctuate', 'verify', 'abide'], ans: 'fluctuate', hint: 'fluctuate = 波動。' }
+      ],
+      readingTitle: 'Sustainable Entrepreneurship in Volatile Markets',
+      story: 'Modern entrepreneurs must allocate limited capital carefully while adapting to markets where demand can fluctuate rapidly. Rather than chasing short-term revenue alone, resilient firms invest in digital infrastructure, sustainable supply chains, and long-term customer trust. By offering fair incentives to employees and maintaining transparent transactions, these companies thrive even during periods of economic uncertainty.',
+      questions: [
+        {
+          q: 'What do resilient firms invest in besides chasing short-term revenue?',
+          options: [
+            'They invest in digital infrastructure, sustainable supply chains, and building long-term customer trust.',
+            'They invest exclusively in short-term financial speculation without considering long-term market risks.',
+            'They cut all employee incentives and reduce transparency in order to lower their operational expenses.',
+            'They ignore rapid fluctuations in consumer demand and rely entirely on government financial subsidies.'
+          ],
+          ans: 'They invest in digital infrastructure, sustainable supply chains, and building long-term customer trust.'
+        }
+      ],
+      listening: [
+        {
+          q: 'How do modern entrepreneurs handle limited capital in volatile markets?',
+          options: [
+            'By allocating their limited capital carefully while adapting flexibly to rapidly changing demand.',
+            'By ignoring shifts in market demand and spending resources solely on short-term advertising.',
+            'By refusing to invest in any new technology or supply chain improvements during uncertain times.',
+            'By concealing financial transactions from both their employees and their long-term customers.'
+          ],
+          ans: 'By allocating their limited capital carefully while adapting flexibly to rapidly changing demand.'
+        }
+      ]
+    },
+    science: {
+      label: '🌍 科技與生態',
+      title: '主題 4：科技創新、科學與環境生態',
+      subtitle: '中高級科普與環保必考字彙',
+      vocab: [
+        { en: 'catastrophe', pos: 'n.', zh: '大災難', lv: '中高級' },
+        { en: 'deplete', pos: 'v.', zh: '消耗、耗盡', lv: '中高級' },
+        { en: 'deteriorate', pos: 'v.', zh: '惡化、變壞', lv: '中高級' },
+        { en: 'erode', pos: 'v.', zh: '侵蝕、腐蝕', lv: '中高級 L9' },
+        { en: 'innovation', pos: 'n.', zh: '革新、新方法', lv: '中高級' },
+        { en: 'mechanism', pos: 'n.', zh: '機制、機械裝置', lv: '中高級 L4' },
+        { en: 'proliferate', pos: 'v.', zh: '迅速繁殖、猛增', lv: '中高級' },
+        { en: 'simulate', pos: 'v.', zh: '模擬、假裝', lv: '中高級 L7' },
+        { en: 'sustain', pos: 'v.', zh: '維持、遭受', lv: '中高級 L5' },
+        { en: 'viable', pos: 'adj.', zh: '可實行的', lv: '中高級' }
+      ],
+      grammar: [
+        { q: 'Overfishing continues to ___ marine resources at an alarming rate.', options: ['deplete', 'enhance', 'endorse'], ans: 'deplete', hint: 'deplete resources = 耗盡資源。' }
+      ],
+      readingTitle: 'Renewable Energy and Ecosystem Recovery',
+      story: 'As fossil fuel reserves deplete and climate patterns deteriorate, nations are turning to clean energy innovation as a viable alternative. Wind, solar, and grid storage technologies are proliferating rapidly, helping reduce greenhouse emissions and sustain delicate ecosystems. Engineers also simulate extreme weather scenarios to strengthen coastal infrastructure against potential catastrophes.',
+      questions: [
+        {
+          q: 'Why do engineers simulate extreme weather scenarios?',
+          options: [
+            'To strengthen coastal infrastructure so it can better withstand potential natural catastrophes.',
+            'To accelerate the depletion of fossil fuel reserves across coastal industrial regions.',
+            'To prevent clean energy storage technologies from proliferating in delicate ecosystems.',
+            'To demonstrate that renewable energy cannot serve as a viable alternative to fossil fuels.'
+          ],
+          ans: 'To strengthen coastal infrastructure so it can better withstand potential natural catastrophes.'
+        }
+      ],
+      listening: [
+        {
+          q: 'What is helping reduce greenhouse emissions and sustain delicate ecosystems?',
+          options: [
+            'The rapid proliferation of wind power, solar energy, and advanced grid storage technologies.',
+            'The continued expansion of coal mining and unregulated burning of traditional fossil fuels.',
+            'The removal of coastal infrastructure to allow extreme weather to reshape local landscapes.',
+            'The decision by governments to abandon clean energy innovation due to short-term costs.'
+          ],
+          ans: 'The rapid proliferation of wind power, solar energy, and advanced grid storage technologies.'
+        }
+      ]
+    },
+    culture: {
+      label: '🧠 文化與心理',
+      title: '主題 5：文化交流、心理與社會觀察',
+      subtitle: '中高級人文與心理學常用字彙',
+      vocab: [
+        { en: 'aesthetic', pos: 'adj.', zh: '美感的、審美的', lv: '中高級' },
+        { en: 'assimilate', pos: 'v.', zh: '融入、消化吸收', lv: '中高級' },
+        { en: 'bias', pos: 'n./v.', zh: '偏見、偏袒', lv: '中高級 L8' },
+        { en: 'cynical', pos: 'adj.', zh: '憤世嫉俗的', lv: '中高級' },
+        { en: 'dilemma', pos: 'n.', zh: '困境、兩難', lv: '中高級' },
+        { en: 'diverse', pos: 'adj.', zh: '多元的、不同的', lv: '中高級 L6' },
+        { en: 'empathy', pos: 'n.', zh: '同理心', lv: '中高級' },
+        { en: 'ideology', pos: 'n.', zh: '意識形態', lv: '中高級 L7' },
+        { en: 'perceive', pos: 'v.', zh: '意識到、察覺', lv: '中高級 L2' },
+        { en: 'stereotype', pos: 'n./v.', zh: '刻板印象', lv: '中高級' }
+      ],
+      grammar: [
+        { q: 'Exposure to ___ cultures helps learners overcome hidden stereotypes and bias.', options: ['diverse', 'rigid', 'volatile'], ans: 'diverse', hint: 'diverse cultures = 多元文化。' }
+      ],
+      readingTitle: 'Overcoming Bias in a Connected World',
+      story: 'Living in a diverse society encourages individuals to examine how they perceive unfamiliar customs and ideologies. While media narratives can sometimes reinforce stereotypes, meaningful dialogue fosters empathy and allows communities to resolve cultural dilemmas constructively. When people reflect on their own bias, cross-cultural collaboration becomes far more authentic and rewarding.',
+      questions: [
+        {
+          q: 'What fosters empathy and helps communities resolve cultural dilemmas constructively?',
+          options: [
+            'Engaging in meaningful dialogue while reflecting honestly on one’s own hidden biases.',
+            'Relying uncritically on media narratives that continuously reinforce existing stereotypes.',
+            'Avoiding all interaction with unfamiliar customs, traditions, and alternative ideologies.',
+            'Assuming that one’s own cultural perspective is completely immune to any form of prejudice.'
+          ],
+          ans: 'Engaging in meaningful dialogue while reflecting honestly on one’s own hidden biases.'
+        }
+      ],
+      listening: [
+        {
+          q: 'What can sometimes reinforce stereotypes according to the talk?',
+          options: [
+            'Certain media narratives that fail to represent unfamiliar customs and diverse ideologies fairly.',
+            'Constructive cross-cultural collaboration between communities with different backgrounds.',
+            'Careful personal reflection on how individuals perceive and judge unfamiliar traditions.',
+            'Open and meaningful dialogue designed to foster empathy across diverse social groups.'
+          ],
+          ans: 'Certain media narratives that fail to represent unfamiliar customs and diverse ideologies fairly.'
+        }
+      ]
+    }
+  };
+
+  const EXTRA_PASSAGES = [
+    {
+      title: 'AI Ethics & Algorithmic Transparency',
+      story: 'As artificial intelligence systems increasingly influence healthcare, finance, and public administration, the demand for algorithmic transparency has become imperative. Critics argue that opaque automated models can inadvertently perpetuate historical bias, resulting in discriminatory outcomes for vulnerable populations. To mitigate these risks, policymakers are drafting comprehensive guidelines that require corporations to conduct independent audits and disclose how their training datasets are compiled. Ultimately, ensuring that technological innovation remains aligned with human integrity requires ongoing collaboration among engineers, legal scholars, and civic advocates.',
+      questions: [
+        {
+          q: 'What is the main concern raised by critics of opaque automated models?',
+          options: [
+            'They may inadvertently perpetuate historical bias and lead to discriminatory outcomes for vulnerable groups.',
+            'They are too slow and inefficient to process modern healthcare records or global financial transactions.',
+            'They will completely eliminate the need for electricity across major metropolitan data centers.',
+            'They require too many independent audits, which prevents corporations from hiring legal scholars.'
+          ],
+          ans: 'They may inadvertently perpetuate historical bias and lead to discriminatory outcomes for vulnerable groups.'
+        },
+        {
+          q: 'What do proposed comprehensive guidelines require corporations to do?',
+          options: [
+            'Conduct independent audits and transparently disclose how their AI training datasets are compiled.',
+            'Keep all proprietary algorithms strictly secret so that competitors cannot inspect them.',
+            'Immediately stop deploying any automated software within public administration and healthcare.',
+            'Replace all human engineers with automated systems to eliminate personal bias permanently.'
+          ],
+          ans: 'Conduct independent audits and transparently disclose how their AI training datasets are compiled.'
+        }
+      ],
+      listening: [
+        {
+          q: 'According to the speaker, what is essential to keep innovation aligned with integrity?',
+          options: [
+            'Ongoing collaboration among software engineers, legal scholars, and dedicated civic advocates.',
+            'Removing all government guidelines so technological companies can innovate without oversight.',
+            'Relying exclusively on opaque automated models to make decisions in public administration.',
+            'Prohibiting vulnerable populations from participating in discussions about algorithmic ethics.'
+          ],
+          ans: 'Ongoing collaboration among software engineers, legal scholars, and dedicated civic advocates.'
+        }
+      ],
+      vocab: [
+        { en: 'algorithm', pos: 'n.', zh: '演算法', lv: '中高級' },
+        { en: 'inadvertently', pos: 'adv.', zh: '不經意地、無意中', lv: '中高級' },
+        { en: 'mitigate', pos: 'v.', zh: '減輕、緩和', lv: '中高級' },
+        { en: 'perpetuate', pos: 'v.', zh: '使永久化、延續', lv: '中高級' }
+      ]
+    },
+    {
+      title: 'Urban Biodiversity & Green Architecture',
+      story: 'Rapid urbanization has historically depleted natural habitats, leaving metropolitan regions vulnerable to extreme heatwaves and severe flooding. However, a growing cohort of architects and urban planners is pioneering sustainable infrastructure that integrates ecological resilience directly into city landscapes. By installing rooftop gardens, permeable pavements, and vertical forests, cities can significantly lower ambient temperatures while purifying polluted air. Empirical studies further demonstrate that residents living near accessible green spaces report lower levels of chronic stress and stronger community cohesion.',
+      questions: [
+        {
+          q: 'What environmental benefits do rooftop gardens and vertical forests provide?',
+          options: [
+            'They significantly lower ambient city temperatures while simultaneously purifying polluted air.',
+            'They accelerate urban habitat depletion and make cities more vulnerable to severe flooding.',
+            'They completely replace the need for public transportation networks in metropolitan areas.',
+            'They block natural sunlight from reaching permeable pavements and underground water systems.'
+          ],
+          ans: 'They significantly lower ambient city temperatures while simultaneously purifying polluted air.'
+        },
+        {
+          q: 'What do empirical studies show about residents living near accessible green spaces?',
+          options: [
+            'They report lower levels of chronic stress along with noticeably stronger community cohesion.',
+            'They experience higher levels of urban noise pollution and more frequent extreme heatwaves.',
+            'They engage in far fewer social interactions with their neighbors than other city residents.',
+            'They prefer traditional concrete landscapes because green spaces are too difficult to maintain.'
+          ],
+          ans: 'They report lower levels of chronic stress along with noticeably stronger community cohesion.'
+        }
+      ],
+      listening: [
+        {
+          q: 'What problem did rapid urbanization historically cause in metropolitan regions?',
+          options: [
+            'It depleted natural habitats and left cities vulnerable to extreme heatwaves and severe flooding.',
+            'It created an excessive number of vertical forests that lowered ambient temperatures too drastically.',
+            'It purified polluted air so rapidly that ecological resilience was no longer considered necessary.',
+            'It forced architects and urban planners to abandon all sustainable infrastructure projects.'
+          ],
+          ans: 'It depleted natural habitats and left cities vulnerable to extreme heatwaves and severe flooding.'
+        }
+      ],
+      vocab: [
+        { en: 'urbanization', pos: 'n.', zh: '都市化', lv: '中高級' },
+        { en: 'resilience', pos: 'n.', zh: '韌性、恢復力', lv: '中高級' },
+        { en: 'permeable', pos: 'adj.', zh: '可滲透的、透水的', lv: '中高級' },
+        { en: 'cohesion', pos: 'n.', zh: '凝聚力、團結', lv: '中高級' }
+      ]
+    }
+  ];
+
+  const DEFAULT_REWARDS = [
+    { id: 'hr1', name: '休息 30 分鐘追劇 / 閱讀課外書', coinCost: 50 },
+    { id: 'hr2', name: '喝一杯手搖飲或精品咖啡', coinCost: 90 },
+    { id: 'hr3', name: '週末享受一頓大餐', coinCost: 180 }
+  ];
+
+  const SRS_INTERVALS = [
+    { label: '1 分鐘', ms: 60 * 1000 },
+    { label: '5 分鐘', ms: 5 * 60 * 1000 },
+    { label: '1 天', ms: 24 * 60 * 60 * 1000 },
+    { label: '2 天', ms: 2 * 24 * 60 * 60 * 1000 },
+    { label: '4 天', ms: 4 * 24 * 60 * 60 * 1000 },
+    { label: '7 天', ms: 7 * 24 * 60 * 60 * 1000 },
+    { label: '15 天', ms: 15 * 24 * 60 * 60 * 1000 },
+    { label: '30 天', ms: 30 * 24 * 60 * 60 * 1000 },
+    { label: '完全記熟', ms: -1 }
+  ];
+
+  const STORAGE_KEY = 'gept_high_int_v1';
+  const EMAIL_KEY = 'gept_high_int_email';
+  const NAME_KEY = 'gept_high_int_name';
+
+  let boundEmail = (localStorage.getItem(EMAIL_KEY) || '').trim().toLowerCase();
+  let studentName = (localStorage.getItem(NAME_KEY) || '').trim();
+  let currentUnit = 'academic';
+  let currentStage = 'vocab';
+  let vocabMode = 'cards';
+  let slowSpeech = false;
+
+  function getActiveStorageKey() {
+    const email = (localStorage.getItem(EMAIL_KEY) || '').trim().toLowerCase();
+    return email ? `${STORAGE_KEY}__${email}` : STORAGE_KEY;
+  }
+
+  function defaultState() {
+    return {
+      studentName: '',
+      coins: 0,
+      streak: 1,
+      learned: {},
+      mistakes: [],
+      srs: {},
+      rewards: DEFAULT_REWARDS.map(r => ({ ...r })),
+      dailyRound: 1,
+      dailyDone: { vocab: false, grammar: false, reading: false, listening: false },
+      dailyHistory: {},
+      wordbook: [],
+      learnedWords: [],
+      libQueue: { current: null, next: null },
+      libraryRewarded: {}
+    };
+  }
+
+  function loadState(customKey = null) {
+    try {
+      const raw = localStorage.getItem(customKey || getActiveStorageKey());
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          srs: parsed.srs || {},
+          learned: parsed.learned || {},
+          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+          rewards: Array.isArray(parsed.rewards) ? parsed.rewards : DEFAULT_REWARDS.map(r => ({ ...r })),
+          dailyRound: parsed.dailyRound || 1,
+          dailyDone: parsed.dailyDone || { vocab: false, grammar: false, reading: false, listening: false },
+          dailyHistory: parsed.dailyHistory || {},
+          wordbook: Array.isArray(parsed.wordbook) ? parsed.wordbook : [],
+          learnedWords: Array.isArray(parsed.learnedWords) ? parsed.learnedWords : [],
+          libQueue: parsed.libQueue || { current: null, next: null },
+          libraryRewarded: parsed.libraryRewarded || {}
+        };
+      }
+    } catch (e) {}
+    return defaultState();
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(getActiveStorageKey(), JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+    updateHeader();
+  }
+
+  let toastTimer = null;
+  function showToast(msg, icon = '✨') {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    document.getElementById('toast-icon').textContent = icon;
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+  }
+
+  function stopSpeech() {
+    try {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+
+  function pauseSpeech() {
+    try {
+      if ('speechSynthesis' in window && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+      }
+    } catch (e) {}
+  }
+
+  function resumeSpeech() {
+    try {
+      if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+    } catch (e) {}
+  }
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return showToast('瀏覽器不支援語音朗讀喔！', '⚠️');
+    try {
+      stopSpeech();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = slowSpeech ? 0.68 : 0.94;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function getTodayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function ensureTodayRecord() {
+    if (!state.dailyHistory) state.dailyHistory = {};
+    const today = getTodayKey();
+    if (!state.dailyHistory[today]) {
+      state.dailyHistory[today] = {
+        roundsCompleted: 0,
+        vocab: false,
+        grammar: false,
+        reading: false,
+        listening: false,
+        items: []
+      };
+    }
+    return state.dailyHistory[today];
+  }
+
+  function renderDailyLogList() {
+    const listEl = document.getElementById('daily-log-list');
+    if (!listEl) return;
+    if (!state.dailyHistory) state.dailyHistory = {};
+    const dates = Object.keys(state.dailyHistory).sort((a, b) => b.localeCompare(a));
+    if (dates.length === 0) {
+      listEl.innerHTML = `<div class="p-2.5 rounded-xl bg-slate-800/80 text-slate-400 font-medium text-center">尚無每日紀錄，完成今日任一任務後會自動寫入！</div>`;
+      return;
+    }
+    listEl.innerHTML = dates.map(dt => {
+      const rec = state.dailyHistory[dt] || {};
+      const tags = [
+        rec.vocab ? '<span class="px-1.5 py-0.5 rounded bg-emerald-900/70 text-emerald-200">📘 單字</span>' : '',
+        rec.grammar ? '<span class="px-1.5 py-0.5 rounded bg-emerald-900/70 text-emerald-200">✒️ 文法</span>' : '',
+        rec.reading ? '<span class="px-1.5 py-0.5 rounded bg-emerald-900/70 text-emerald-200">📰 閱讀</span>' : '',
+        rec.listening ? '<span class="px-1.5 py-0.5 rounded bg-emerald-900/70 text-emerald-200">🎧 聽力</span>' : ''
+      ].filter(Boolean).join(' ') || '<span class="text-slate-400">進行中</span>';
+      const detail = Array.isArray(rec.items) && rec.items.length > 0 ? `<div class="text-[10px] text-slate-300 mt-1">${rec.items.slice(-4).join(' ・ ')}</div>` : '';
+      return `
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-amber-200">📅 ${dt}</span>
+            <span class="text-[11px] font-bold text-amber-400">已完成 ${rec.roundsCompleted || 0} 組</span>
+          </div>
+          <div class="flex flex-wrap gap-1 mt-1.5 text-[10px] font-bold">${tags}</div>
+          ${detail}
+        </div>`;
+    }).join('');
+  }
+
+  function updateDailyQuestUI() {
+    if (!state.dailyDone) state.dailyDone = { vocab: false, grammar: false, reading: false, listening: false };
+    const dateEl = document.getElementById('quest-date-label');
+    if (dateEl) dateEl.textContent = getTodayKey();
+    const rEl = document.getElementById('quest-round-num');
+    if (rEl) rEl.textContent = state.dailyRound || 1;
+    const labels = { vocab: '📘 單字', grammar: '✒️ 文法', reading: '📰 閱讀', listening: '🎧 聽力' };
+    ['vocab', 'grammar', 'reading', 'listening'].forEach(k => {
+      const chip = document.getElementById(`q-chip-${k}`);
+      if (!chip) return;
+      const ok = !!state.dailyDone[k];
+      chip.className = `px-3 py-1.5 rounded-xl border flex items-center justify-between ${ok ? 'bg-emerald-900/60 border-emerald-400 text-emerald-200' : 'bg-slate-800 border-slate-700 text-slate-300'}`;
+      chip.innerHTML = `<span>${labels[k]}</span><span>${ok ? '✅ 完成' : '未完成'}</span>`;
+    });
+    renderDailyLogList();
+  }
+
+  function advanceDailyTaskSet(reward = true) {
+    const todayRec = ensureTodayRecord();
+    if (reward) {
+      todayRec.roundsCompleted = (todayRec.roundsCompleted || 0) + 1;
+      todayRec.items.push(`完成第 ${state.dailyRound || 1} 組任務`);
+    }
+    const unitKeys = Object.keys(HI_UNITS);
+    const curIdx = unitKeys.indexOf(currentUnit);
+    currentUnit = unitKeys[(curIdx + 1) % unitKeys.length];
+
+    const extra = EXTRA_PASSAGES[(state.dailyRound || 1) % EXTRA_PASSAGES.length];
+    const targetUnit = HI_UNITS[currentUnit];
+    targetUnit.readingTitle = `${extra.title}（第 ${(state.dailyRound || 1) + 1} 組新任務）`;
+    targetUnit.story = extra.story;
+    targetUnit.questions = extra.questions;
+    targetUnit.listening = extra.listening;
+    extra.vocab.forEach(nv => {
+      if (!targetUnit.vocab.some(v => v.en === nv.en)) targetUnit.vocab.unshift(nv);
+    });
+
+    state.dailyRound = (state.dailyRound || 1) + 1;
+    state.dailyDone = { vocab: false, grammar: false, reading: false, listening: false };
+    if (reward) {
+      state.coins = (state.coins || 0) + 10;
+      state.streak = (state.streak || 1) + 1;
+      showToast(`🎉 今日任務全數完成！+10 🪙，已自動產生第 ${state.dailyRound} 組新單字、文章與聽力！`, '🚀');
+    } else {
+      showToast(`🔄 已產生第 ${state.dailyRound} 組新單字、文章與聽力！`, '✨');
+    }
+    saveState();
+    renderUnitTabs();
+    renderStage();
+  }
+
+  function markDailyTaskDone(kind) {
+    if (!state.dailyDone) state.dailyDone = { vocab: false, grammar: false, reading: false, listening: false };
+    if (state.dailyDone[kind]) return;
+    state.dailyDone[kind] = true;
+    const todayRec = ensureTodayRecord();
+    todayRec[kind] = true;
+    const kindName = { vocab: '單字', grammar: '文法', reading: '閱讀', listening: '聽力' }[kind] || kind;
+    const unitTitle = (HI_UNITS[currentUnit] && HI_UNITS[currentUnit].label) ? HI_UNITS[currentUnit].label : currentUnit;
+    todayRec.items.push(`${unitTitle}・${kindName}`);
+    saveState();
+    if (state.dailyDone.vocab && state.dailyDone.grammar && state.dailyDone.reading && state.dailyDone.listening) {
+      setTimeout(() => advanceDailyTaskSet(true), 600);
+    }
+  }
+
+  function updateHeader() {
+    document.getElementById('stat-coins').textContent = state.coins || 0;
+    document.getElementById('shop-coins').textContent = state.coins || 0;
+    document.getElementById('streak-badge').textContent = `🔥 連續 ${state.streak || 1} 天`;
+    document.getElementById('user-level-badge').textContent = Math.floor((state.coins || 0) / 60) + 1;
+    document.getElementById('email-badge-text').textContent = boundEmail ? (studentName || boundEmail.split('@')[0]).slice(0, 10) : '登入 / 綁定';
+    const u = HI_UNITS[currentUnit];
+    if (u) {
+      const doneArr = (state.learned && state.learned[currentUnit]) ? state.learned[currentUnit] : [];
+      document.getElementById('unit-prog-text').textContent = `${doneArr.length}/${u.vocab.length}`;
+      document.getElementById('unit-prog-bar').style.width = `${u.vocab.length ? Math.round((doneArr.length / u.vocab.length) * 100) : 0}%`;
+    }
+    updateDailyQuestUI();
+  }
+
+  function switchTab(tab) {
+    stopSpeech();
+    ['home', 'library', 'resources', 'rewards', 'backup'].forEach(id => {
+      const el = document.getElementById(`tab-${id}`);
+      if (el) el.classList.toggle('hidden', id !== tab);
+    });
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      const act = b.dataset.tab === tab;
+      b.className = `nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-exec ${act ? 'bg-amber-600 text-white' : 'bg-slate-800 text-slate-200 border border-slate-700'}`;
+    });
+    document.querySelectorAll('.nav-m-btn').forEach(b => {
+      const act = b.dataset.tab === tab;
+      b.className = `nav-m-btn flex flex-col items-center px-2 py-1 font-bold text-[11px] ${act ? 'text-amber-400' : 'text-slate-400'}`;
+    });
+    if (tab === 'home') renderHomeLibraryCard();
+    if (tab === 'library') renderLibrary();
+    if (tab === 'rewards') renderRewards();
+  }
+
+  function renderUnitTabs() {
+    const wrap = document.getElementById('unit-tabs');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    Object.keys(HI_UNITS).forEach(key => {
+      const u = HI_UNITS[key];
+      const isAct = key === currentUnit;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm btn-exec border ${isAct ? 'bg-amber-600 text-white border-amber-500 shadow-md' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'}`;
+      btn.textContent = u.label;
+      btn.addEventListener('click', () => {
+        currentUnit = key;
+        renderUnitTabs();
+        renderStage();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderStage() {
+    stopSpeech();
+    const u = HI_UNITS[currentUnit] || HI_UNITS.academic;
+    document.getElementById('current-unit-title').textContent = u.title;
+    document.getElementById('current-unit-subtitle').textContent = u.subtitle;
+    document.querySelectorAll('.stage-btn').forEach(b => b.classList.toggle('stage-active', b.dataset.stage === currentStage));
+    updateHeader();
+
+    const box = document.getElementById('stage-content');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!state.learned) state.learned = {};
+    if (!Array.isArray(state.learned[currentUnit])) state.learned[currentUnit] = [];
+    const doneArr = state.learned[currentUnit];
+
+    if (currentStage === 'vocab') {
+      const modeRow = document.createElement('div');
+      modeRow.className = 'flex flex-wrap gap-2 mb-4';
+      [
+        { id: 'cards', label: `🃏 翻翻卡 (${doneArr.length}/${u.vocab.length})`, cls: 'bg-slate-900 text-amber-300' },
+        { id: 'quiz', label: '📝 單字測驗', cls: 'bg-emerald-600 text-white' },
+        { id: 'srs', label: '🧠 記憶曲線複習', cls: 'bg-amber-600 text-white' }
+      ].forEach(m => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold btn-exec ${vocabMode === m.id ? m.cls : 'bg-slate-100 text-slate-600'}`;
+        b.textContent = m.label;
+        b.addEventListener('click', () => { vocabMode = m.id; renderStage(); });
+        modeRow.appendChild(b);
+      });
+      box.appendChild(modeRow);
+
+      if (vocabMode === 'cards') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3';
+        u.vocab.forEach(w => {
+          const isDone = doneArr.includes(w.en);
+          const wrap = document.createElement('div');
+          wrap.className = 'flip-wrap h-28 cursor-pointer';
+          wrap.innerHTML = `
+            <div class="flip-inner">
+              <div class="flip-front rounded-2xl bg-white border-2 ${isDone ? 'border-emerald-400' : 'border-slate-200'} p-3 flex flex-col items-center justify-center">
+                <div class="font-bold text-lg text-slate-900">${w.en}</div>
+                <div class="text-[11px] font-bold text-slate-500 mt-0.5">${w.pos || ''} · <span class="text-amber-700">${w.lv || '中高級'}</span></div>
+                <button type="button" class="btn-say mt-1.5 px-3 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">🔊 發音</button>
+              </div>
+              <div class="flip-back rounded-2xl bg-slate-900 border-2 border-amber-500 p-3 flex flex-col items-center justify-center text-center">
+                <div class="font-bold text-sm text-amber-300">${w.zh}</div>
+                <div class="text-[11px] text-slate-400 mt-1">${w.en}</div>
+              </div>
+            </div>`;
+          wrap.addEventListener('click', e => {
+            if (e.target.closest('button')) return;
+            wrap.querySelector('.flip-inner').classList.toggle('is-flipped');
+            if (!doneArr.includes(w.en)) {
+              doneArr.push(w.en);
+              state.coins += 1;
+              saveState();
+              if (doneArr.length >= u.vocab.length) markDailyTaskDone('vocab');
+            }
+          });
+          wrap.querySelector('.btn-say').addEventListener('click', e => { e.stopPropagation(); speak(w.en); });
+          grid.appendChild(wrap);
+        });
+        box.appendChild(grid);
+      } else if (vocabMode === 'quiz') {
+        u.vocab.forEach((w, i) => {
+          const others = u.vocab.filter(x => x.en !== w.en).sort(() => 0.5 - Math.random()).slice(0, 3);
+          const opts = [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
+          const card = document.createElement('div');
+          card.className = 'mb-3 p-4 rounded-2xl bg-slate-50 border border-slate-200';
+          card.innerHTML = `<div class="flex justify-between items-center mb-2"><span class="font-bold text-sm text-slate-900">${i + 1}. <span class="text-amber-700">${w.en}</span> 的意思是？</span><button type="button" class="play-w px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-bold btn-exec">🔊 發音</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.querySelector('.play-w').addEventListener('click', () => speak(w.en));
+          const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
+          opts.forEach(o => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold btn-exec';
+            b.textContent = o;
+            b.addEventListener('click', () => {
+              fb.classList.remove('hidden');
+              if (o === w.zh) {
+                state.coins += 1;
+                if (!doneArr.includes(w.en)) doneArr.push(w.en);
+                saveState();
+                fb.textContent = '✓ 正確！+1 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-700';
+                markDailyTaskDone('vocab');
+              } else {
+                fb.textContent = `答案：${w.zh}`; fb.className = 'fb text-xs font-bold mt-2 text-rose-600';
+                if (!state.mistakes.some(m => m.q === w.en)) { state.mistakes.push({ q: w.en, ans: w.zh }); saveState(); }
+              }
+            });
+            optsEl.appendChild(b);
+          });
+          box.appendChild(card);
+        });
+      } else {
+        if (!state.srs) state.srs = {};
+        const now = Date.now();
+        const dueList = [...u.vocab].sort((a, b) => {
+          const sa = state.srs[a.en]?.nextAt ?? 0;
+          const sb = state.srs[b.en]?.nextAt ?? 0;
+          return sa - sb;
+        });
+        dueList.forEach(w => {
+          const s = state.srs[w.en];
+          const isMastered = s && s.mastered;
+          const isDue = !isMastered && (!s || !s.nextAt || s.nextAt <= now);
+          const card = document.createElement('div');
+          card.className = `mb-3 p-4 rounded-2xl border-2 ${isMastered ? 'bg-emerald-50 border-emerald-200' : isDue ? 'bg-amber-50 border-amber-300' : 'bg-white border-slate-200'} space-y-2`;
+          card.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-2"><div><span class="font-bold text-base text-slate-900">${w.en}</span> <span class="text-xs text-slate-600">${w.zh}</span></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isMastered ? 'bg-emerald-200 text-emerald-800' : isDue ? 'bg-amber-200 text-amber-800' : 'bg-slate-100 text-slate-600'}">${isMastered ? '✅ 完全記熟' : isDue ? '🔔 待複習' : '⏳ 排程中'}</span></div><div class="srs-btns flex flex-wrap gap-1.5"></div>`;
+          const btnWrap = card.querySelector('.srs-btns');
+          SRS_INTERVALS.forEach(iv => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-amber-500 text-[11px] font-bold btn-exec';
+            b.textContent = iv.label;
+            b.addEventListener('click', () => {
+              state.srs[w.en] = iv.ms === -1 ? { mastered: true, label: '完全記熟', nextAt: Infinity } : { mastered: false, label: iv.label, nextAt: Date.now() + iv.ms };
+              state.coins += 1;
+              saveState();
+              showToast(`已將「${w.en}」設為 ${iv.label} 後複習`, '🧠');
+              renderStage();
+            });
+            btnWrap.appendChild(b);
+          });
+          box.appendChild(card);
+        });
+      }
+    } else if (currentStage === 'grammar') {
+      box.innerHTML = `<h4 class="font-bold text-slate-900 mb-3">✒️ 進階文法與搭配詞</h4>`;
+      (u.grammar || []).forEach((g, i) => {
+        const card = document.createElement('div');
+        card.className = 'mb-3 p-4 rounded-2xl bg-slate-50 border border-slate-200';
+        card.innerHTML = `<div class="font-bold text-sm text-slate-900 mb-2">${i + 1}. ${g.q}</div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+        const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
+        g.options.forEach(o => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-4 py-1.5 rounded-xl bg-white border border-slate-300 text-sm font-bold btn-exec';
+          b.textContent = o;
+          b.addEventListener('click', () => {
+            fb.classList.remove('hidden');
+            if (o === g.ans) {
+              state.coins += 2; saveState();
+              fb.textContent = `✓ 正確！+2 🪙（${g.hint}）`; fb.className = 'fb text-xs font-bold mt-2 text-emerald-700';
+              markDailyTaskDone('grammar');
+            } else {
+              fb.textContent = `提示：${g.hint}`; fb.className = 'fb text-xs font-bold mt-2 text-rose-600';
+              if (!state.mistakes.some(m => m.q === g.q)) { state.mistakes.push({ q: g.q, ans: g.ans }); saveState(); }
+            }
+          });
+          optsEl.appendChild(b);
+        });
+        box.appendChild(card);
+      });
+    } else if (currentStage === 'reading') {
+      box.innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <h4 class="font-bold text-slate-900">📰 ${u.readingTitle || 'B2/C1 閱讀理解'}</h4>
+          <div class="flex gap-1.5">
+            <button type="button" id="btn-rd-play" class="px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-bold btn-exec">🔊 朗讀</button>
+            <button type="button" id="btn-rd-stop" class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold btn-exec">⏹️ 停止</button>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm leading-relaxed text-slate-800 mb-4">${u.story || ''}</div>`;
+      box.querySelector('#btn-rd-play').addEventListener('click', () => speak(u.story || ''));
+      box.querySelector('#btn-rd-stop').addEventListener('click', () => stopSpeech());
+      (u.questions || []).forEach((rq, i) => {
+        const card = document.createElement('div');
+        card.className = 'mb-3 p-4 rounded-2xl bg-white border border-slate-200';
+        card.innerHTML = `<div class="font-bold text-sm mb-2">${i + 1}. ${rq.q}</div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+        const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
+        rq.options.forEach(o => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold btn-exec';
+          b.textContent = o;
+          b.addEventListener('click', () => {
+            fb.classList.remove('hidden');
+            if (o === rq.ans) {
+              state.coins += 2; saveState();
+              fb.textContent = '✓ 答對了！+2 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-700';
+              markDailyTaskDone('reading');
+            } else {
+              fb.textContent = '再讀一次長文推論喔！'; fb.className = 'fb text-xs font-bold mt-2 text-rose-600';
+            }
+          });
+          optsEl.appendChild(b);
+        });
+        box.appendChild(card);
+      });
+    } else if (currentStage === 'listening') {
+      box.innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <h4 class="font-bold text-slate-900">🎧 聽力精聽仿真挑戰</h4>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="btn-ls-play" class="px-3.5 py-1.5 rounded-full bg-slate-900 text-amber-300 text-xs font-bold btn-exec">🔊 播放</button>
+            <button type="button" id="btn-ls-pause" class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold btn-exec">⏸️ 暫停</button>
+            <button type="button" id="btn-ls-resume" class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold btn-exec">▶️ 繼續</button>
+            <button type="button" id="btn-ls-stop" class="px-3 py-1.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold btn-exec">⏹️ 停止</button>
+            <button type="button" id="btn-ls-script" class="px-3 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 text-xs font-bold btn-exec">👀 逐字稿</button>
+          </div>
+        </div>
+        <div id="ls-script-box" class="hidden mb-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm leading-relaxed text-slate-800">${u.story || ''}</div>`;
+      box.querySelector('#btn-ls-play').addEventListener('click', () => speak(u.story || ''));
+      box.querySelector('#btn-ls-pause').addEventListener('click', () => pauseSpeech());
+      box.querySelector('#btn-ls-resume').addEventListener('click', () => resumeSpeech());
+      box.querySelector('#btn-ls-stop').addEventListener('click', () => stopSpeech());
+      box.querySelector('#btn-ls-script').addEventListener('click', () => box.querySelector('#ls-script-box').classList.toggle('hidden'));
+      (u.listening || []).forEach((lq, i) => {
+        const card = document.createElement('div');
+        card.className = 'mb-3 p-4 rounded-2xl bg-white border border-slate-200';
+        card.innerHTML = `<div class="font-bold text-sm mb-2">${i + 1}. ${lq.q}</div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+        const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
+        lq.options.forEach(o => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold btn-exec';
+          b.textContent = o;
+          b.addEventListener('click', () => {
+            fb.classList.remove('hidden');
+            if (o === lq.ans) {
+              state.coins += 2; saveState();
+              fb.textContent = '✓ 正確！+2 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-700';
+              markDailyTaskDone('listening');
+            } else {
+              fb.textContent = `答案：${lq.ans}`; fb.className = 'fb text-xs font-bold mt-2 text-rose-600';
+              if (!state.mistakes.some(m => m.q === lq.q)) { state.mistakes.push({ q: lq.q, ans: lq.ans }); saveState(); }
+            }
+          });
+          optsEl.appendChild(b);
+        });
+        box.appendChild(card);
+      });
+    } else {
+      box.innerHTML = `<h4 class="font-bold text-slate-900 mb-3">👾 錯題複習區</h4>`;
+      if (!state.mistakes || state.mistakes.length === 0) {
+        box.innerHTML += `<div class="text-center py-8 rounded-2xl bg-emerald-50 border border-emerald-200 font-bold text-emerald-700">🎉 目前沒有待複習的錯題！</div>`;
+      } else {
+        state.mistakes.forEach((m, idx) => {
+          const card = document.createElement('div');
+          card.className = 'mb-3 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2';
+          card.innerHTML = `<div><div class="font-bold text-sm text-slate-900">${m.q}</div><div class="text-xs font-bold text-amber-800">答案：${m.ans}</div></div><button type="button" class="df px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 text-xs font-bold btn-exec">✅ 已學會 (+1🪙)</button>`;
+          card.querySelector('.df').addEventListener('click', () => {
+            state.mistakes.splice(idx, 1);
+            state.coins += 1;
+            saveState();
+            renderStage();
+          });
+          box.appendChild(card);
+        });
+      }
+    }
+  }
+
+  function renderRewards() {
+    updateHeader();
+    const list = document.getElementById('reward-list');
+    if (!list) return;
+    list.innerHTML = '';
+    (state.rewards || DEFAULT_REWARDS).forEach(item => {
+      const can = state.coins >= item.coinCost;
+      const card = document.createElement('div');
+      card.className = 'flex items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200';
+      card.innerHTML = `<div><div class="font-bold text-slate-900">${item.name}</div><div class="text-amber-700 font-bold text-sm">🪙 ${item.coinCost} 金幣</div></div><button type="button" class="btn-redeem px-5 py-2 rounded-full ${can ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-400'} font-bold text-sm btn-exec">兌換</button>`;
+      card.querySelector('.btn-redeem').addEventListener('click', () => {
+        if (!can) return showToast('金幣不足喔！', '🪙');
+        state.coins -= item.coinCost;
+        saveState();
+        showToast(`已兌換「${item.name}」！`, '🎁');
+        renderRewards();
+      });
+      list.appendChild(card);
+    });
+  }
+  // ==================== 故事書庫（IndexedDB）與當週書櫃學習 ====================
+  const LIB_DB_NAME = 'gept_high_int_lib_db';
+  const LIB_STORE_NAME = 'files';
+  let activeFolderName = null;
+  let activeBlobUrls = [];
+  let homeLibDayFilter = 'mon';
+  let homeLibMode = 'cards';
+
+  function ensureLibQueueState() {
+    if (!state.libQueue) state.libQueue = { current: null, next: null };
+    if (!Array.isArray(state.wordbook)) state.wordbook = [];
+    if (!Array.isArray(state.learnedWords)) state.learnedWords = [];
+    if (!state.libraryRewarded) state.libraryRewarded = {};
+  }
+
+  function openLibDb() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open(LIB_DB_NAME, 1);
+      r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(LIB_STORE_NAME)) r.result.createObjectStore(LIB_STORE_NAME, { keyPath: 'id' }); };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async function saveLibFile(rec) { const db = await openLibDb(); return new Promise((res, rej) => { const tx = db.transaction(LIB_STORE_NAME, 'readwrite'); tx.objectStore(LIB_STORE_NAME).put(rec); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+  async function getAllLibFiles() { const db = await openLibDb(); return new Promise((res, rej) => { const tx = db.transaction(LIB_STORE_NAME, 'readonly'); const rq = tx.objectStore(LIB_STORE_NAME).getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error); }); }
+  async function deleteLibFile(id) { const db = await openLibDb(); return new Promise((res, rej) => { const tx = db.transaction(LIB_STORE_NAME, 'readwrite'); tx.objectStore(LIB_STORE_NAME).delete(id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+
+  function detectFolderName(fileName) {
+    let base = String(fileName || '').replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').replace(/\b(chapter|ch|track|part|vol|book|cd)\s*\d+\b/gi, '').replace(/^\d+\s*/, '').replace(/\s+/g, ' ').trim();
+    return base || '未分類課外書';
+  }
+
+  function revokeActiveBlobUrls() {
+    activeBlobUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+    activeBlobUrls = [];
+  }
+
+  function getHiDict() {
+    const dict = {};
+    Object.values(HI_UNITS).forEach(u => {
+      (u.vocab || []).forEach(v => {
+        const k = String(v.en || '').trim().toLowerCase();
+        if (k && /^[a-z]+$/.test(k)) dict[k] = { zh: v.zh, level: v.lv || '中高級', pos: v.pos || '' };
+      });
+    });
+    return dict;
+  }
+
+  function renderWordbook() {
+    ensureLibQueueState();
+    const listEl = document.getElementById('wordbook-list');
+    const countEl = document.getElementById('wordbook-count');
+    if (!listEl || !countEl) return;
+    countEl.textContent = `${state.wordbook.length} 個單字`;
+    if (state.wordbook.length === 0) {
+      listEl.innerHTML = `<div class="sm:col-span-2 text-center py-4 text-xs font-bold text-slate-400">目前單字書還是空的！打開 PDF 並點「🔍 辨識中高級單字」即可匯入。</div>`;
+      return;
+    }
+    listEl.innerHTML = '';
+    state.wordbook.forEach((v, idx) => {
+      const card = document.createElement('div');
+      card.className = 'p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2';
+      card.innerHTML = `<div><div class="font-bold text-sm text-slate-900">${v.en}</div><div class="text-xs font-bold text-amber-700">${v.zh}</div></div><div class="flex gap-1"><button type="button" class="wb-say px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">🔊</button><button type="button" class="wb-del px-2 py-1 rounded-lg bg-slate-50 text-slate-400 text-[11px]">🗑️</button></div>`;
+      card.querySelector('.wb-say').addEventListener('click', () => speak(v.en));
+      card.querySelector('.wb-del').addEventListener('click', () => { state.wordbook.splice(idx, 1); saveState(); renderWordbook(); renderHomeLibraryCard(); });
+      listEl.appendChild(card);
+    });
+  }
+
+  async function deleteEntireFolder(folderName) {
+    ensureLibQueueState();
+    try {
+      const files = await getAllLibFiles();
+      for (const f of files) { if (f.folder === folderName) await deleteLibFile(f.id); }
+    } catch (e) {}
+    if (state.libQueue.current === folderName) { state.libQueue.current = state.libQueue.next || null; state.libQueue.next = null; }
+    else if (state.libQueue.next === folderName) state.libQueue.next = null;
+    saveState();
+    showToast(`已刪除書櫃「${folderName}」`, '🗑️');
+    renderLibrary();
+    renderHomeLibraryCard();
+  }
+
+  async function scanPdfForHiVocab(fileRec, folderName) {
+    const scannerEl = document.getElementById('viewer-gept-scanner');
+    if (!scannerEl) return;
+    scannerEl.innerHTML = `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">🔍 正在讀取「${fileRec.name}」並比對 GEPT 中高級單字...</div>`;
+    try {
+      if (typeof pdfjsLib === 'undefined') throw new Error('PDF.js 尚未載入');
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const ab = await fileRec.blob.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
+      let fullText = '';
+      for (let i = 1; i <= Math.min(pdf.numPages, 60); i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        fullText += ' ' + content.items.map(it => it.str).join(' ');
+      }
+      renderHiScanResults(fullText, folderName, scannerEl);
+    } catch (e) {
+      scannerEl.innerHTML = `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2"><div class="text-xs font-bold text-amber-800">⚠️ 無法自動抽字，請直接貼上英文段落辨識：</div><textarea id="manual-hi-text" rows="3" placeholder="貼上英文段落..." class="w-full p-2.5 rounded-xl border border-amber-200 bg-white text-xs outline-none"></textarea><button type="button" id="btn-run-hi-scan" class="px-4 py-1.5 rounded-full bg-slate-900 text-amber-300 text-xs font-bold btn-exec">✨ 立即辨識</button></div>`;
+      scannerEl.querySelector('#btn-run-hi-scan').addEventListener('click', () => {
+        const txt = scannerEl.querySelector('#manual-hi-text').value;
+        if (txt.trim()) renderHiScanResults(txt, folderName, scannerEl);
+      });
+    }
+  }
+
+  function renderHiScanResults(text, folderName, container) {
+    ensureLibQueueState();
+    const dict = getHiDict();
+    const unique = [...new Set((text.toLowerCase().match(/\b[a-z]{3,}\b/g) || []))];
+    const matched = unique.filter(w => dict[w]).map(w => ({ en: w, level: dict[w].level, zh: dict[w].zh, pos: dict[w].pos, from: folderName }));
+    if (!matched.length) {
+      container.innerHTML = `<div class="p-4 rounded-2xl bg-slate-100 text-xs font-bold text-slate-600">未比對到內建中高級單字，請嘗試貼上更多英文段落。</div>`;
+      return;
+    }
+    container.innerHTML = `<div class="p-4 rounded-2xl bg-slate-900 text-white space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><span class="font-bold text-sm text-amber-300">✨ 辨識出 ${matched.length} 個中高級單字</span><button type="button" id="btn-add-all-hi" class="px-3.5 py-1.5 rounded-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold btn-exec">＋ 全部匯入我的單字書（自動分7天）</button></div></div>`;
+    container.querySelector('#btn-add-all-hi').addEventListener('click', () => {
+      let cnt = 0;
+      matched.forEach(v => {
+        if (!state.wordbook.some(i => i.en.toLowerCase() === v.en.toLowerCase())) { state.wordbook.push(v); cnt++; }
+      });
+      saveState(); renderWordbook(); renderHomeLibraryCard();
+      showToast(`已匯入 ${cnt} 個新單字到當週書櫃（自動分七天）！`, '📒');
+    });
+  }
+
+  function renderHomeLibraryCard() {
+    ensureLibQueueState();
+    const badge = document.getElementById('home-lib-badge');
+    const body = document.getElementById('home-lib-body');
+    if (!badge || !body) return;
+    const cur = state.libQueue.current, nxt = state.libQueue.next;
+    const countSlots = (cur ? 1 : 0) + (nxt ? 1 : 0);
+    badge.textContent = cur ? `當週：${cur.slice(0, 14)} (${countSlots}/2)` : `槽位 ${countSlots}/2`;
+
+    if (!cur) {
+      body.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs sm:text-sm font-bold text-slate-600">目前沒有「當週書櫃」。請點右上角「📂 管理書櫃」匯入課外書並設為當週書櫃！</div>`;
+      return;
+    }
+    const allWb = state.wordbook || [];
+    const curWords = allWb.filter(w => w.from && w.from.includes(cur));
+    const totalWords = curWords.length > 0 ? curWords : allWb;
+
+    body.innerHTML = `
+      <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 flex flex-wrap justify-between gap-2">
+        <span>📌 當週書櫃：${cur}</span>
+        <span class="text-emerald-700">共 ${totalWords.length} 個單字</span>
+      </div>
+      <div id="home-lib-vocab-section" class="space-y-3"></div>
+      <div id="home-lib-actions" class="flex flex-wrap justify-end gap-2 pt-1"></div>`;
+
+    const vSec = body.querySelector('#home-lib-vocab-section');
+    const modeRow = document.createElement('div');
+    modeRow.className = 'flex flex-wrap gap-2';
+    [
+      { id: 'cards', label: '🃏 翻翻卡', cls: 'bg-slate-900 text-amber-300' },
+      { id: 'listen', label: '🎧 聽音辨字', cls: 'bg-cyan-600 text-white' },
+      { id: 'quiz', label: '📝 單字測驗', cls: 'bg-emerald-600 text-white' },
+      { id: 'spell', label: '🔥 拼字挑戰', cls: 'bg-amber-600 text-white' },
+      { id: 'audio_quiz', label: '🎙️ 音檔聽力練習', cls: 'bg-indigo-600 text-white' }
+    ].forEach(m => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `px-3 py-1 rounded-full text-xs font-bold btn-exec ${homeLibMode === m.id ? m.cls : 'bg-slate-100 text-slate-600'}`;
+      b.textContent = m.label;
+      b.addEventListener('click', () => { homeLibMode = m.id; renderHomeLibraryCard(); });
+      modeRow.appendChild(b);
+    });
+
+    if (homeLibMode === 'audio_quiz') {
+      vSec.appendChild(modeRow);
+      const audioBox = document.createElement('div');
+      audioBox.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700';
+      audioBox.textContent = '⏳ 正在讀取當週書櫃音檔...';
+      vSec.appendChild(audioBox);
+      getAllLibFiles().then(allFiles => {
+        const curAudios = (allFiles || []).filter(f => f.folder === cur && f.kind === 'audio');
+        if (!curAudios.length) { audioBox.textContent = `目前「${cur}」資料夾內還沒有音檔，請到「📚 故事書庫」匯入 MP3/M4A 音檔！`; return; }
+        audioBox.innerHTML = '';
+        curAudios.forEach((f, idx) => {
+          const url = URL.createObjectURL(f.blob); activeBlobUrls.push(url);
+          const card = document.createElement('div');
+          card.className = 'mb-2 p-3 rounded-xl bg-white border border-slate-200 space-y-2';
+          card.innerHTML = `<div class="font-bold text-xs text-slate-800">🎧 音檔 ${idx + 1}：${f.name}</div><audio controls class="w-full h-9" src="${url}"></audio>`;
+          audioBox.appendChild(card);
+        });
+      });
+    } else if (totalWords.length === 0) {
+      vSec.appendChild(modeRow);
+      const hint = document.createElement('div');
+      hint.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-600';
+      hint.textContent = `尚未匯入單字！請到「📚 故事書庫」打開《${cur}》並點擊「🔍 辨識中高級單字」匯入我的單字書喔！`;
+      vSec.appendChild(hint);
+    } else {
+      const dayKeys = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+      const dayLabels = { mon: '週一', tue: '週二', wed: '週三', thu: '週四', fri: '週五', sat: '週六', sun: '週日', all: '全部' };
+      const buckets = { mon: [], tue: [], wed: [], thu: [], fri: [], sat: [], sun: [] };
+      totalWords.forEach((w, idx) => { buckets[dayKeys[idx % 7]].push(w); });
+      const activeList = homeLibDayFilter === 'all' ? totalWords : (buckets[homeLibDayFilter] || totalWords);
+
+      const dayRow = document.createElement('div');
+      dayRow.className = 'flex flex-wrap gap-1.5';
+      [...dayKeys, 'all'].forEach(dk => {
+        const cnt = dk === 'all' ? totalWords.length : buckets[dk].length;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `px-2.5 py-1 rounded-full text-[11px] font-bold btn-exec ${homeLibDayFilter === dk ? 'bg-amber-600 text-white' : 'bg-white text-slate-700 border border-slate-200'}`;
+        b.textContent = `${dayLabels[dk]} (${cnt})`;
+        b.addEventListener('click', () => { homeLibDayFilter = dk; renderHomeLibraryCard(); });
+        dayRow.appendChild(b);
+      });
+      vSec.appendChild(dayRow);
+      vSec.appendChild(modeRow);
+
+      const stage = document.createElement('div');
+      if (homeLibMode === 'cards') {
+        stage.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2';
+        activeList.forEach(w => {
+          const wrap = document.createElement('div');
+          wrap.className = 'flip-wrap h-24 cursor-pointer';
+          wrap.innerHTML = `<div class="flip-inner"><div class="flip-front rounded-xl bg-white border border-slate-200 p-2 flex flex-col items-center justify-center text-center"><div class="font-bold text-sm text-slate-900 truncate w-full">${w.en}</div><div class="flex items-center gap-1 mt-1">${w.level ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${w.level}</span>` : ''}<button type="button" class="hv-say px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px]">🔊</button></div></div><div class="flip-back rounded-xl bg-slate-900 border border-amber-500 p-2 flex flex-col items-center justify-center text-center"><div class="font-bold text-xs text-amber-300">${w.zh}</div></div></div>`;
+          wrap.addEventListener('click', e => { if (!e.target.closest('button')) wrap.querySelector('.flip-inner').classList.toggle('is-flipped'); });
+          wrap.querySelector('.hv-say').addEventListener('click', e => { e.stopPropagation(); speak(w.en); });
+          stage.appendChild(wrap);
+        });
+      } else {
+        stage.className = 'space-y-2';
+        activeList.forEach((w, i) => {
+          const others = totalWords.filter(x => x.en !== w.en).sort(() => 0.5 - Math.random()).slice(0, 3);
+          const opts = [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-2xl bg-white border border-slate-200';
+          card.innerHTML = `<div class="flex justify-between items-center mb-2"><span class="font-bold text-xs text-slate-800">${homeLibMode === 'listen' ? `聽音辨字 ${i + 1}` : `${i + 1}. ${w.en}`}</span><button type="button" class="bp px-2.5 py-1 rounded-full bg-slate-900 text-amber-300 text-[11px] font-bold">🔊</button></div><div class="opts flex flex-wrap gap-1.5"></div><div class="fb text-xs font-bold mt-1.5 hidden"></div>`;
+          card.querySelector('.bp').addEventListener('click', () => speak(w.en));
+          const oe = card.querySelector('.opts'), fb = card.querySelector('.fb');
+          opts.forEach(o => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'px-3 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold btn-exec'; b.textContent = o;
+            b.addEventListener('click', () => { fb.classList.remove('hidden'); if (o === w.zh) { state.coins += 1; saveState(); fb.textContent = '✓ 正確 +1 🪙'; fb.className = 'fb text-xs font-bold mt-1.5 text-emerald-700'; } else { fb.textContent = `答案：${w.zh}`; fb.className = 'fb text-xs font-bold mt-1.5 text-rose-600'; } });
+            oe.appendChild(b);
+          });
+          stage.appendChild(card);
+        });
+      }
+      vSec.appendChild(stage);
+    }
+
+    const actions = body.querySelector('#home-lib-actions');
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'px-3.5 py-1.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold btn-exec';
+    delBtn.textContent = '🗑️ 刪除當週書櫃';
+    delBtn.addEventListener('click', () => deleteEntireFolder(cur));
+    actions.appendChild(delBtn);
+  }
+
+  async function renderLibrary() {
+    ensureLibQueueState();
+    renderWordbook();
+    const grid = document.getElementById('library-folders');
+    if (!grid) return;
+    grid.innerHTML = '';
+    let files = []; try { files = await getAllLibFiles(); } catch (e) {}
+    const groups = {};
+    files.forEach(f => { if (!groups[f.folder]) groups[f.folder] = []; groups[f.folder].push(f); });
+    const names = Object.keys(groups).sort();
+    if (!names.length) {
+      grid.innerHTML = `<div class="sm:col-span-3 text-center py-6 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200 text-xs font-bold text-slate-500">尚未匯入課外書，請選擇上方 PDF 或音檔並點擊「✨ 匯入到同一資料夾」！</div>`;
+      return;
+    }
+    names.forEach(folderName => {
+      const list = groups[folderName];
+      const isCur = state.libQueue.current === folderName, isNxt = state.libQueue.next === folderName;
+      const card = document.createElement('div');
+      card.className = `p-4 rounded-2xl bg-white border-2 ${isCur ? 'border-amber-500' : 'border-slate-200'} space-y-2 cursor-pointer`;
+      card.innerHTML = `<div class="flex justify-between gap-2"><span class="font-black text-slate-900 text-sm truncate">📁 ${folderName}</span><span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${isCur ? '📌 當週' : isNxt ? '⏭️ 下週' : `${list.length} 檔`}</span></div><div class="flex flex-wrap gap-1.5"><button type="button" class="b-open px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[10px] font-bold">📂 開啟</button><button type="button" class="b-cur px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[10px] font-bold">設為當週</button><button type="button" class="b-nxt px-2.5 py-1 rounded-lg bg-slate-600 text-white text-[10px] font-bold">設為下週</button><button type="button" class="b-del ml-auto px-2.5 py-1 rounded-lg bg-rose-100 text-rose-600 text-[10px] font-bold">🗑️</button></div>`;
+      const openThis = () => {
+        activeFolderName = folderName; revokeActiveBlobUrls();
+        const viewer = document.getElementById('library-viewer'); viewer.classList.remove('hidden');
+        document.getElementById('viewer-folder-title').textContent = `📁 ${folderName}`;
+        const aEl = document.getElementById('viewer-audio-list'), pEl = document.getElementById('viewer-pdf-list'), sEl = document.getElementById('viewer-gept-scanner');
+        aEl.innerHTML = ''; pEl.innerHTML = ''; if (sEl) sEl.innerHTML = '';
+        list.forEach(f => {
+          const url = URL.createObjectURL(f.blob); activeBlobUrls.push(url);
+          const row = document.createElement('div'); row.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2';
+          if (f.kind === 'audio') {
+            row.innerHTML = `<div class="flex justify-between"><span class="text-xs font-bold text-slate-800 truncate">🎧 ${f.name}</span><button type="button" class="d text-xs text-rose-500">🗑️</button></div><audio controls class="w-full h-9" src="${url}"></audio>`;
+            aEl.appendChild(row);
+          } else {
+            row.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-2"><span class="text-xs font-bold text-slate-800 truncate">📄 ${f.name}</span><div class="flex gap-1.5"><button type="button" class="btn-scan-pdf px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[11px] font-bold btn-exec">🔍 辨識中高級單字</button><a href="${url}" download="${f.name}" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold">下載</a><button type="button" class="d text-xs text-rose-500 px-1">🗑️</button></div></div>`;
+            row.querySelector('.btn-scan-pdf').addEventListener('click', () => scanPdfForHiVocab(f, folderName));
+            pEl.appendChild(row);
+          }
+          row.querySelector('.d').addEventListener('click', async () => { await deleteLibFile(f.id); renderLibrary(); });
+        });
+      };
+      card.querySelector('.b-open').addEventListener('click', e => { e.stopPropagation(); openThis(); });
+      card.querySelector('.b-cur').addEventListener('click', e => { e.stopPropagation(); if (state.libQueue.next === folderName) state.libQueue.next = null; state.libQueue.current = folderName; saveState(); renderLibrary(); renderHomeLibraryCard(); });
+      card.querySelector('.b-nxt').addEventListener('click', e => { e.stopPropagation(); if (state.libQueue.current === folderName) state.libQueue.current = null; state.libQueue.next = folderName; saveState(); renderLibrary(); renderHomeLibraryCard(); });
+      card.querySelector('.b-del').addEventListener('click', e => { e.stopPropagation(); deleteEntireFolder(folderName); });
+      card.addEventListener('click', openThis);
+      grid.appendChild(card);
+    });
+  }
+
+  // Events
+  document.getElementById('btn-home-goto-lib').addEventListener('click', () => switchTab('library'));
+  document.getElementById('btn-toggle-wordbook').addEventListener('click', () => document.getElementById('wordbook-list').classList.toggle('hidden'));
+  document.getElementById('btn-toggle-import').addEventListener('click', () => document.getElementById('import-panel').classList.toggle('hidden'));
+  document.getElementById('btn-cancel-import').addEventListener('click', () => document.getElementById('import-panel').classList.add('hidden'));
+  document.getElementById('btn-close-viewer').addEventListener('click', () => { activeFolderName = null; revokeActiveBlobUrls(); document.getElementById('library-viewer').classList.add('hidden'); });
+  document.getElementById('btn-viewer-done').addEventListener('click', () => {
+    if (!activeFolderName || state.libraryRewarded[activeFolderName]) return;
+    state.libraryRewarded[activeFolderName] = true; state.coins += 2; saveState(); showToast('讀完課外書 +2 🪙！', '🎉');
+  });
+  document.getElementById('btn-confirm-import').addEventListener('click', async () => {
+    const pdfs = Array.from(document.getElementById('library-pdf-input').files || []);
+    const audios = Array.from(document.getElementById('library-audio-input').files || []);
+    if (!pdfs.length && !audios.length) return showToast('請先選擇 PDF 或音檔', '⚠️');
+    const ov = document.getElementById('library-folder-override').value.trim();
+    const targetFolder = ov || detectFolderName((pdfs[0] || audios[0]).name);
+    for (const f of pdfs) await saveLibFile({ id: 'hi_' + Date.now() + Math.random().toString(36).slice(2, 6), name: f.name, folder: targetFolder, kind: 'pdf', blob: f });
+    for (const f of audios) await saveLibFile({ id: 'hi_' + Date.now() + Math.random().toString(36).slice(2, 6), name: f.name, folder: targetFolder, kind: 'audio', blob: f });
+    ensureLibQueueState();
+    if (!state.libQueue.current) state.libQueue.current = targetFolder;
+    else if (!state.libQueue.next && state.libQueue.current !== targetFolder) state.libQueue.next = targetFolder;
+    saveState();
+    showToast(`成功匯入到「${targetFolder}」！`, '📚');
+    renderLibrary();
+    renderHomeLibraryCard();
+  });
+
+  document.getElementById('btn-float-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.getElementById('btn-toggle-daily-log').addEventListener('click', () => {
+    const panel = document.getElementById('daily-log-panel');
+    if (panel) {
+      panel.classList.toggle('hidden');
+      renderDailyLogList();
+    }
+  });
+  document.getElementById('btn-next-daily-set').addEventListener('click', () => advanceDailyTaskSet(false));
+  document.querySelectorAll('.nav-btn, .nav-m-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.querySelectorAll('.stage-btn').forEach(b => b.addEventListener('click', () => { currentStage = b.dataset.stage; renderStage(); }));
+  document.getElementById('btn-speed').addEventListener('click', () => {
+    slowSpeech = !slowSpeech;
+    document.getElementById('speed-label').textContent = slowSpeech ? '慢速' : '正常';
+  });
+
+  // Email Bind
+  const emailModal = document.getElementById('email-modal');
+  const nameInput = document.getElementById('student-name-input');
+  const emailInput = document.getElementById('email-bind-input');
+  const emailStatus = document.getElementById('email-current-status');
+  const unbindBtn = document.getElementById('btn-unbind-email');
+
+  document.getElementById('btn-open-email').addEventListener('click', () => {
+    nameInput.value = studentName || state.studentName || '';
+    emailInput.value = boundEmail || '';
+    if (boundEmail) {
+      emailStatus.textContent = `✅ 已綁定：${studentName ? studentName + '（' + boundEmail + '）' : boundEmail}`;
+      emailStatus.classList.remove('hidden');
+      unbindBtn.classList.remove('hidden');
+    } else {
+      emailStatus.classList.add('hidden');
+      unbindBtn.classList.add('hidden');
+    }
+    emailModal.classList.remove('hidden');
+  });
+  document.getElementById('btn-cancel-email').addEventListener('click', () => emailModal.classList.add('hidden'));
+  document.getElementById('btn-unbind-email').addEventListener('click', () => {
+    localStorage.removeItem(EMAIL_KEY); localStorage.removeItem(NAME_KEY);
+    boundEmail = ''; studentName = ''; emailModal.classList.add('hidden'); updateHeader(); showToast('已登出帳號', '📧');
+  });
+  document.getElementById('btn-confirm-email').addEventListener('click', () => {
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim().toLowerCase();
+    if (!name || !email) return showToast('請輸入姓名與 Email', '⚠️');
+    localStorage.setItem(EMAIL_KEY, email); localStorage.setItem(NAME_KEY, name);
+    boundEmail = email; studentName = name;
+    state = loadState(`${STORAGE_KEY}__${email}`); state.studentName = name; saveState();
+    emailModal.classList.add('hidden'); showToast(`歡迎 ${name}！紀錄已綁定`, '✅');
+    renderUnitTabs(); renderStage();
+  });
+
+  // Backup Export / Import
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ app: 'GEPT 中高級挑戰樂園', boundEmail, studentName, state }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gept_high_intermediate_backup.json'; a.click();
+    showToast('已匯出備份檔！', '📤');
+  });
+  document.getElementById('input-import-json').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const p = JSON.parse(String(r.result));
+        if (p.boundEmail) { boundEmail = String(p.boundEmail).trim().toLowerCase(); localStorage.setItem(EMAIL_KEY, boundEmail); }
+        if (p.studentName) { studentName = String(p.studentName).trim(); localStorage.setItem(NAME_KEY, studentName); }
+        state = { ...defaultState(), ...(p.state || p) }; saveState();
+        renderUnitTabs(); renderStage(); showToast('🎉 已成功還原備份！', '📥');
+      } catch (err) { showToast('備份檔格式錯誤', '⚠️'); }
+    };
+    r.readAsText(f);
+  });
+
+  renderUnitTabs();
+  renderStage();
+  renderHomeLibraryCard();
+  updateHeader();
+});
+</script>
+</body>
+</html>
