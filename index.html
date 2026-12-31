@@ -380,10 +380,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const HI_UNITS = {
     academic: {
       label: '🎓 學術與推理',
-      title: '主題 1：學術研究、推理與論證',
-      subtitle: 'GEPT 中高級高頻學術與邏輯字彙',
+      title: '主題 1：學術研究、論證與邏輯推理',
+      subtitle: '精選自 GEPT_High-Intermediate.pdf（含學術字彙 L1–L10）',
       vocab: [
-        { en: 'ambiguous', pos: 'adj.', zh: '模稜兩可的、含糊的', lv: '中高級', ex: 'The wording of the contract was ambiguous and led to disputes.', exZh: '合約的措辭模稜兩可，導致了爭議。' },
+        { en: 'abstract', pos: 'adj./n.', zh: '抽象的；摘要', lv: '中高級 L6', ex: 'Please read the abstract before reviewing the full research paper.', exZh: '在審閱完整研究論文前，請先閱讀摘要。' },
+        { en: 'acknowledge', pos: 'v.', zh: '承認、感謝', lv: '中高級 L6', ex: 'The author refused to acknowledge the flaws in the initial survey.', exZh: '作者拒絕承認初步調查中的缺陷。' },
+        { en: 'ambiguous', pos: 'adj.', zh: '模稜兩可的、含糊的', lv: '中高級 L8', ex: 'The wording of the contract was ambiguous and led to disputes.', exZh: '合約的措辭模稜兩可，導致了爭議。' },
+        { en: 'analogy', pos: 'n.', zh: '類比、比喻', lv: '中高級 L9', ex: 'The professor used a simple analogy to explain the complex theory.', exZh: '教授用了一個簡單的類比來解釋這個複雜的理論。' },
+        { en: 'arbitrary', pos: 'adj.', zh: '武斷的、任意的', lv: '中高級 L8', ex: 'The decision appeared arbitrary because no clear criteria were given.', exZh: '這項決定顯得武斷，因為沒有提供明確的標準。' },
+        { en: 'ascertain', pos: 'v.', zh: '查明、確定', lv: '中級/中高級', ex: 'Auditors tried to ascertain the exact cause of the budget deficit.', exZh: '稽核人員試圖查明預算赤字的確切原因。' },
         { en: 'comprehensive', pos: 'adj.', zh: '全面的、詳盡的', lv: '中高級', ex: 'The committee published a comprehensive report on urban traffic.', exZh: '委員會發布了一份關於都市交通的全面報告。' },
         { en: 'coherent', pos: 'adj.', zh: '連貫的、有條理的', lv: '中高級', ex: 'She presented a coherent argument supported by clear evidence.', exZh: '她提出了有明確證據支持的連貫論點。' },
         { en: 'hypothesis', pos: 'n.', zh: '假設、假說', lv: '中高級', ex: 'Scientists conducted several experiments to test their hypothesis.', exZh: '科學家進行了數項實驗來驗證他們的假說。' },
@@ -394,7 +399,9 @@ document.addEventListener('DOMContentLoaded', () => {
         { en: 'deduce', pos: 'v.', zh: '推論、演繹', lv: '中高級', ex: 'From the clues, detectives deduced the suspect had fled.', exZh: '從這些線索中，偵探推論出嫌犯已經逃逸。' },
         { en: 'plausible', pos: 'adj.', zh: '看似合理的、可信的', lv: '中高級', ex: 'Her explanation sounded plausible enough to convince the board.', exZh: '她的解釋聽起來很合理，足以說服董事會。' },
         { en: 'rigorous', pos: 'adj.', zh: '嚴格的、嚴謹的', lv: '中高級', ex: 'All applicants must pass a rigorous evaluation process.', exZh: '所有申請者都必須通過嚴謹的評估程序。' },
-        { en: 'contradict', pos: 'v.', zh: '與…矛盾、反駁', lv: '中高級', ex: 'The latest findings directly contradict previous studies.', exZh: '最新的發現直接與先前的研究相矛盾。' }
+        { en: 'contradict', pos: 'v.', zh: '與…矛盾、反駁', lv: '中高級', ex: 'The latest findings directly contradict previous studies.', exZh: '最新的發現直接與先前的研究相矛盾。' },
+        { en: 'synthesize', pos: 'v.', zh: '綜合、合成', lv: '中高級', ex: 'Students must synthesize information from multiple academic sources.', exZh: '學生必須綜合來自多個學術來源的資訊。' },
+        { en: 'validate', pos: 'v.', zh: '驗證、證實', lv: '中高級', ex: 'Further clinical trials are required to validate the new treatment.', exZh: '需要進一步的臨床試驗來驗證這項新療法。' }
       ],
       grammar: [
         { q: 'Never before ___ such a comprehensive analysis of climate patterns.', options: ['have we seen', 'we have seen', 'saw we'], ans: 'have we seen', hint: '否定副詞 Never before 置於句首時，後面需倒裝。' },
