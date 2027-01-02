@@ -9,6 +9,7 @@
   <meta name="theme-color" content="#0f172a" />
   <title>GEPT 中高級挑戰樂園 ✨</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     body {
@@ -294,55 +295,31 @@
         </div>
         <div id="viewer-audio-list" class="space-y-2.5"></div>
         <div id="viewer-pdf-list" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- TAB: FREE RESOURCES -->
-    <section id="tab-resources" class="hidden space-y-4">
-      <div class="exec-card rounded-3xl p-5 sm:p-6">
-        <h2 class="font-black text-xl text-slate-900 mb-1">🌐 免費 GEPT 中高級學習資源庫</h2>
-        <p class="text-xs sm:text-sm text-slate-500 font-medium mb-4">精選官方題庫、新聞聽讀、寫作與高階文法免費網站：</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <a href="https://www.gept.org.tw/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">🏛️ LTTC 全民英檢官方網站</div>
-            <p class="text-xs text-slate-300 mt-1">免費下載中高級初試／複試官方模擬試題與參考字表。</p>
-          </a>
-          <a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">🎧 BBC Learning English</div>
-            <p class="text-xs text-slate-300 mt-1">推薦「6 Minute English」與新聞英語，培養中高級語感與聽力。</p>
-          </a>
-          <a href="https://learningenglish.voanews.com/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">📰 VOA Learning English</div>
-            <p class="text-xs text-slate-300 mt-1">中慢速美式新聞閱讀＋音檔，練習抓長篇文章重點。</p>
-          </a>
-          <a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">📚 British Council LearnEnglish</div>
-            <p class="text-xs text-slate-300 mt-1">提供 B2/C1 級別文法講解、閱讀與聽力測驗。</p>
-          </a>
-          <a href="https://dictionary.cambridge.org/zht/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">📖 劍橋英漢雙解詞典</div>
-            <p class="text-xs text-slate-300 mt-1">查詢中高級單字搭配詞（Collocations）與英美發音。</p>
-          </a>
-          <a href="https://tw.voicetube.com/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">🎬 VoiceTube 看影片學英文</div>
-            <p class="text-xs text-slate-300 mt-1">篩選「中高級／高級」影片搭配雙字幕練習聽說。</p>
-          </a>
-          <a href="https://test-english.com/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">📝 Test-English 分級線上測驗</div>
-            <p class="text-xs text-slate-300 mt-1">提供 B1–B2–C1 文法、聽力與閱讀測驗附解析。</p>
-          </a>
-          <a href="https://linguapress.com/advanced/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">📰 Linguapress 進階閱讀</div>
-            <p class="text-xs text-slate-300 mt-1">多元主題中高級／高級閱讀文本，附單字釋義與討論題。</p>
-          </a>
-          <a href="https://www.englishclub.com/writing/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">✍️ EnglishClub 寫作與文法</div>
-            <p class="text-xs text-slate-300 mt-1">完整英文寫作技巧、常見錯誤與分類練習。</p>
-          </a>
-          <a href="https://english-practice.net/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-500/40 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-300">🎯 English Practice (B2/C1)</div>
-            <p class="text-xs text-slate-300 mt-1">依 CEFR 分級的聽說讀寫與字彙自主學習題庫。</p>
-          </a>
+        <!-- 故事書庫：辨識單字並匯出至首頁（平分 7 天） -->
+        <div id="viewer-vocab-extractor" class="pt-4 mt-2 border-t-2 border-dashed border-amber-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-black text-base text-slate-900 flex items-center gap-1.5"><span>🔍</span> 辨識單字並匯出至首頁（平分 7 天）</h4>
+              <p class="text-xs text-slate-500 font-medium">貼上故事文章段落或直接點擊辨識，系統會比對兩份字表，<b>只擷取並匯出英檢「中高級」與「中級」單字</b>，平分成 Day 1～Day 7！</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-extract-all-pdfs" type="button" class="px-4 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-black btn-exec">📚 辨識全部已匯入 PDF</button>
+              <button id="btn-extract-words" type="button" class="px-4 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black btn-exec">✨ 自動辨識單字</button>
+            </div>
+          </div>
+          <textarea id="extractor-text-input" rows="4" placeholder="請在此貼上英文文章段落、PDF 複製的文字，或直接輸入想背的單字（用空白、逗號或換行分隔）..." class="w-full p-3 rounded-2xl border-2 border-slate-200 bg-white text-xs sm:text-sm outline-none focus:border-amber-500"></textarea>
+          <div id="extractor-result-box" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="extractor-count-label" class="text-xs font-black text-amber-900">已辨識 0 個單字</span>
+              <div class="flex gap-1.5">
+                <button id="btn-ext-hi-only" type="button" class="px-2.5 py-1 rounded-full bg-indigo-100 border border-indigo-300 text-indigo-800 text-[11px] font-bold">只選字表字</button>
+                <button id="btn-ext-select-all" type="button" class="px-2.5 py-1 rounded-full bg-white border border-amber-300 text-amber-800 text-[11px] font-bold">全選</button>
+                <button id="btn-ext-clear-all" type="button" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 text-[11px] font-bold">全取消</button>
+                <button id="btn-export-7days" type="button" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-black btn-exec">📤 匯出並平分 7 天到首頁</button>
+              </div>
+            </div>
+            <div id="extractor-chips" class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -536,6 +513,10 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: '熟記', sub: '14 天後', ms: 14 * 24 * 60 * 60 * 1000, cls: 'from-violet-500 to-purple-600' }
   ];
 
+  const STOP_WORDS = new Set(['the','and','that','have','for','not','with','you','this','but','his','from','they','will','would','there','their','what','about','which','when','make','like','time','just','know','take','into','your','some','could','them','other','than','then','only','come','over','also','back','after','work','first','well','even','want','because','these','give','most']);
+  const LIB_DB_NAME = 'gept_high_int_lib_db';
+  const LIB_STORE_NAME = 'files';
+
   let boundEmail = (localStorage.getItem(EMAIL_KEY) || '').trim().toLowerCase();
   let studentName = (localStorage.getItem(NAME_KEY) || '').trim();
   let currentUnit = 'academic';
@@ -543,6 +524,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let vocabMode = 'cards';
   let slowSpeech = false;
   let syncTimer = null;
+  let activeFolderName = null;
+  let activeBlobUrls = [];
+  let extractedWordList = [];
+  let activeLibDay = 0;
 
   function getActiveStorageKey() {
     const email = (localStorage.getItem(EMAIL_KEY) || '').trim().toLowerCase();
@@ -550,7 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function defaultState() {
-    return { studentName: '', coins: 0, streak: 1, learned: {}, mistakes: [], srs: {}, dailyLog: {}, missionSet: 1, missionDone: {}, libQueue: { current: null, next: null }, libraryRewarded: {} };
+    return { studentName: '', coins: 0, streak: 1, learned: {}, mistakes: [], srs: {}, dailyLog: {}, missionSet: 1, missionDone: {}, libQueue: { current: null, next: null, words7: [], words7Done: {} }, libraryRewarded: {} };
   }
 
   function loadState(customKey = null) {
@@ -568,7 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
           dailyLog: p.dailyLog || {},
           missionSet: typeof p.missionSet === 'number' ? p.missionSet : 1,
           missionDone: p.missionDone || {},
-          libQueue: p.libQueue || { current: null, next: null },
+          libQueue: { current: null, next: null, words7: [], words7Done: {}, ...(p.libQueue || {}) },
           libraryRewarded: p.libraryRewarded || {}
         };
       }
@@ -817,25 +802,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (vocabMode === 'cards') {
         const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3';
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
         u.vocab.forEach(w => {
           const isDone = doneArr.includes(w.en);
           const exSentence = getVocabExample(w);
           const exZh = w.exZh || '';
           const wrap = document.createElement('div');
-          wrap.className = 'flip-wrap h-44 cursor-pointer';
+          wrap.className = 'flip-wrap h-56 sm:h-60 cursor-pointer';
           wrap.innerHTML = `
             <div class="flip-inner">
-              <div class="flip-front rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border-2 ${isDone ? 'border-emerald-400' : 'border-amber-200'} p-3 flex flex-col items-center justify-center text-center">
-                <div class="font-cute font-black text-xl text-slate-900">${w.en}</div>
-                <div class="text-[11px] font-bold text-slate-500 mt-0.5">${w.pos || ''} · ${w.lv || '中高級'}</div>
-                <button type="button" class="btn-say mt-2 px-3 py-1 rounded-full bg-white text-amber-700 text-[11px] font-bold border border-amber-200 btn-exec">🔊 發音</button>
+              <div class="flip-front rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border-2 ${isDone ? 'border-emerald-400' : 'border-amber-200'} p-5 flex flex-col items-center justify-center text-center">
+                <div class="font-cute font-black text-2xl sm:text-3xl text-slate-900">${w.en}</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-500 mt-1.5">${w.pos || ''} · ${w.lv || '中高級'}</div>
+                <button type="button" class="btn-say mt-3.5 px-4 py-1.5 rounded-full bg-white text-amber-700 text-xs sm:text-sm font-bold border border-amber-200 btn-exec">🔊 發音</button>
               </div>
-              <div class="flip-back rounded-2xl bg-slate-900 border-2 border-amber-400 p-3 flex flex-col items-center justify-center text-center">
-                <div class="font-black text-base text-amber-300">${w.zh}</div>
-                <div class="text-[11px] text-slate-100 mt-1.5 leading-snug line-clamp-2">${exSentence}</div>
-                ${exZh ? `<div class="text-[10px] text-amber-200/90 mt-1 leading-snug line-clamp-1">${exZh}</div>` : ''}
-                <button type="button" class="btn-say-ex mt-2 px-3 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black btn-exec">🔊 讀例句</button>
+              <div class="flip-back rounded-2xl bg-slate-900 border-2 border-amber-400 p-5 flex flex-col items-center justify-center text-center">
+                <div class="font-black text-xl sm:text-2xl text-amber-300">${w.zh}</div>
+                <div class="text-sm sm:text-base text-slate-100 mt-2.5 leading-relaxed">${exSentence}</div>
+                ${exZh ? `<div class="text-xs sm:text-sm text-amber-200/90 mt-1.5 leading-relaxed">${exZh}</div>` : ''}
+                <button type="button" class="btn-say-ex mt-3 px-4 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-black btn-exec">🔊 讀例句</button>
               </div>
             </div>`;
           wrap.addEventListener('click', e => {
@@ -1105,15 +1090,583 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ==================== STORY LIBRARY (IndexedDB) ====================
-  const LIB_DB_NAME = 'gept_high_int_lib_db';
-  const LIB_STORE_NAME = 'files';
-  let activeFolderName = null;
-  let activeBlobUrls = [];
+  // 依據 GEPT_High-Intermediate_2.pdf 與 GEPT_Intermediate.pdf 建立的精選中級／中高級字彙字典
+  const HI_PDF_DICT = {
+    abandon: { pos: 'v./n.', zh: '拋棄、中止；放縱', lv: '中級 L8' },
+    abnormal: { pos: 'adj.', zh: '不正常的', lv: '中級 L2' },
+    abbreviate: { pos: 'v.', zh: '縮寫、使簡短', lv: '中高級' },
+    abolish: { pos: 'v.', zh: '廢除', lv: '中高級' },
+    abound: { pos: 'v.', zh: '大量存在、富足', lv: '中高級' },
+    abrupt: { pos: 'adj.', zh: '突然的、唐突的', lv: '中高級' },
+    abstract: { pos: 'adj./n.', zh: '抽象的；摘要', lv: '中級 L6' },
+    absurd: { pos: 'adj./n.', zh: '荒謬的；荒誕事物', lv: '中高級' },
+    abundance: { pos: 'n.', zh: '大量、充裕', lv: '中高級' },
+    abundant: { pos: 'adj.', zh: '大量的', lv: '中高級' },
+    accelerate: { pos: 'v.', zh: '加速', lv: '中高級' },
+    access: { pos: 'n./v.', zh: '通道、存取、進入', lv: '中級 L4' },
+    accessible: { pos: 'adj.', zh: '可到達的、易理解的', lv: '中高級' },
+    acclaim: { pos: 'v./n.', zh: '稱譽、高度評價', lv: '中高級' },
+    accommodate: { pos: 'v.', zh: '容納', lv: '中級 L9' },
+    accompany: { pos: 'v.', zh: '陪同、伴隨', lv: '中級 L8' },
+    accomplish: { pos: 'v.', zh: '完成', lv: '中級' },
+    accomplished: { pos: 'adj.', zh: '技藝高超的、有才華的', lv: '中高級' },
+    accordance: { pos: 'n.', zh: '依照、依據', lv: '中高級' },
+    accountable: { pos: 'adj.', zh: '應負責任的', lv: '中高級' },
+    accumulate: { pos: 'v.', zh: '累積、逐漸增加', lv: '中高級 L8' },
+    accuracy: { pos: 'n.', zh: '準確(度)', lv: '中級 L6' },
+    accurate: { pos: 'adj.', zh: '正確的、精準的', lv: '中級 L6' },
+    acknowledge: { pos: 'v.', zh: '承認、告知、感謝', lv: '中高級 L6' },
+    acquire: { pos: 'v.', zh: '獲得、購得', lv: '中級 L2' },
+    acquisition: { pos: 'n.', zh: '獲得、獲得物、收購', lv: '中高級' },
+    acute: { pos: 'adj.', zh: '嚴重的、急性的、靈敏的', lv: '中高級' },
+    adapt: { pos: 'v.', zh: '(使)適應、改編', lv: '中級 L7' },
+    adaptation: { pos: 'n.', zh: '改編、適應', lv: '中高級' },
+    adequate: { pos: 'adj.', zh: '足夠的、合格的', lv: '中級 L4' },
+    adhere: { pos: 'v.', zh: '附著、遵循', lv: '中高級' },
+    adjacent: { pos: 'adj.', zh: '毗連的、鄰近的', lv: '中高級 L10' },
+    adjust: { pos: 'v.', zh: '調整、適應', lv: '中級 L5' },
+    administer: { pos: 'v.', zh: '管理、執行、施行', lv: '中高級' },
+    adolescent: { pos: 'adj./n.', zh: '青春期的；青少年', lv: '中高級' },
+    adverse: { pos: 'adj.', zh: '不利的、負面的、有害的', lv: '中高級' },
+    advocate: { pos: 'n./v.', zh: '提倡者、擁護者', lv: '中高級 L7' },
+    aesthetic: { pos: 'adj.', zh: '美感的、審美的', lv: '中高級' },
+    aggravate: { pos: 'v.', zh: '加重、惡化', lv: '中高級' },
+    aggregate: { pos: 'adj./n./v.', zh: '總計(的)、合計(的)', lv: '中高級 L6' },
+    alienate: { pos: 'v.', zh: '使疏遠、離間', lv: '中高級' },
+    alleviate: { pos: 'v.', zh: '減輕、緩和', lv: '中高級' },
+    allocate: { pos: 'v.', zh: '分配、調撥', lv: '中高級 L6' },
+    alter: { pos: 'v.', zh: '改變、更動、修改', lv: '中高級 L5' },
+    alternative: { pos: 'n./adj.', zh: '可供選擇的；替代的', lv: '中級 L3' },
+    ambiguous: { pos: 'adj.', zh: '模稜兩可的、含混不清的', lv: '中高級 L8' },
+    amend: { pos: 'v.', zh: '修訂、修正', lv: '中高級 L5' },
+    amendment: { pos: 'n.', zh: '修正案、修訂', lv: '中高級' },
+    analogy: { pos: 'n.', zh: '類比、比喻', lv: '中高級 L9' },
+    annual: { pos: 'adj./n.', zh: '每年的；年報', lv: '中級 L4' },
+    anticipate: { pos: 'v.', zh: '預料、預見、期盼', lv: '中高級 L9' },
+    apparent: { pos: 'adj.', zh: '顯然的', lv: '中級 L4' },
+    apprentice: { pos: 'n./v.', zh: '學徒；使當學徒', lv: '中高級' },
+    approach: { pos: 'n./v.', zh: '方式、方法；接近', lv: '中級 L1' },
+    appropriate: { pos: 'adj.', zh: '合適、恰當的', lv: '中級 L2' },
+    arbitrary: { pos: 'adj.', zh: '武斷的、專制的', lv: '中高級 L8' },
+    articulate: { pos: 'adj./v.', zh: '善於表達的；清楚說明', lv: '中高級' },
+    ascertain: { pos: 'v.', zh: '查明、弄清', lv: '中高級' },
+    aspect: { pos: 'n.', zh: '方面、層面', lv: '中級 L2' },
+    assess: { pos: 'v.', zh: '評價、估算', lv: '中高級 L1' },
+    assign: { pos: 'v.', zh: '指派、分配', lv: '中級 L6' },
+    assist: { pos: 'v.', zh: '協助、援助', lv: '中級 L2' },
+    assumption: { pos: 'n.', zh: '假設', lv: '中高級' },
+    assure: { pos: 'v.', zh: '向…保證、確保', lv: '中級 L9' },
+    attach: { pos: 'v.', zh: '裝上、使依附', lv: '中級 L6' },
+    attitude: { pos: 'n.', zh: '態度', lv: '中級 L4' },
+    attribute: { pos: 'v./n.', zh: '歸因於；屬性、特徵', lv: '中高級 L4' },
+    authentic: { pos: 'adj.', zh: '真實的、道地的', lv: '中高級' },
+    authority: { pos: 'n.', zh: '權力、官方', lv: '中級 L1' },
+    autonomous: { pos: 'adj.', zh: '自治的、自主的', lv: '中高級' },
+    beneficial: { pos: 'adj.', zh: '有利的、有助的', lv: '中級 L1' },
+    benefit: { pos: 'n./v.', zh: '利益、好處；使受惠', lv: '中級 L1' },
+    bias: { pos: 'n./v.', zh: '偏見、偏袒', lv: '中高級 L8' },
+    biodiversity: { pos: 'n.', zh: '生物多樣性', lv: '中高級' },
+    bond: { pos: 'n./v.', zh: '聯繫、關係；結合', lv: '中級 L6' },
+    brilliance: { pos: 'n.', zh: '聰穎、才華', lv: '中級' },
+    brilliant: { pos: 'adj.', zh: '絕妙的、聰穎的', lv: '中級' },
+    cane: { pos: 'n.', zh: '手杖、拐杖', lv: '中級' },
+    capable: { pos: 'adj.', zh: '有能力的', lv: '中級 L6' },
+    capacity: { pos: 'n.', zh: '容量、辦事能力', lv: '中級 L5' },
+    category: { pos: 'n.', zh: '種類、類別', lv: '中高級 L2' },
+    cease: { pos: 'v./n.', zh: '停止、結束', lv: '中級 L9' },
+    challenge: { pos: 'n./v.', zh: '挑戰', lv: '中級 L5' },
+    circumstance: { pos: 'n.', zh: '條件、狀況、環境', lv: '中級 L3' },
+    cite: { pos: 'v.', zh: '引用、引述、舉例', lv: '中高級 L6' },
+    civil: { pos: 'adj.', zh: '平民的、民事的', lv: '中級 L4' },
+    clarify: { pos: 'v.', zh: '闡明、澄清', lv: '中級 L8' },
+    clause: { pos: 'n.', zh: '子句、條款', lv: '中高級 L5' },
+    code: { pos: 'n./v.', zh: '密碼、法規；編碼', lv: '中級 L4' },
+    coherent: { pos: 'adj.', zh: '連貫的、條理清晰的', lv: '中高級 L9' },
+    coincide: { pos: 'v.', zh: '同時發生、相符、一致', lv: '中高級 L9' },
+    collaboration: { pos: 'n.', zh: '合作、勾結', lv: '中高級' },
+    collapse: { pos: 'v./n.', zh: '倒塌、崩潰', lv: '中級 L10' },
+    colleague: { pos: 'n.', zh: '同事', lv: '中級 L10' },
+    combination: { pos: 'n.', zh: '組合、結合', lv: '中級' },
+    commit: { pos: 'v.', zh: '承諾、致力於', lv: '中級 L4' },
+    commodity: { pos: 'n.', zh: '商品、貨物', lv: '中高級 L8' },
+    communicate: { pos: 'v.', zh: '交流、溝通', lv: '中級 L4' },
+    community: { pos: 'n.', zh: '社區、團體', lv: '中級 L2' },
+    compatible: { pos: 'adj.', zh: '相容的、可共存的', lv: '中高級 L9' },
+    compel: { pos: 'v.', zh: '強迫、迫使', lv: '中高級' },
+    compensate: { pos: 'v.', zh: '賠償、彌補', lv: '中高級 L3' },
+    competent: { pos: 'adj.', zh: '有能力的、稱職的', lv: '中高級' },
+    compile: { pos: 'v.', zh: '編纂、編譯', lv: '中高級 L10' },
+    complement: { pos: 'v./n.', zh: '補充、使完美；補語', lv: '中高級 L8' },
+    complex: { pos: 'adj./n.', zh: '複雜的；複合物', lv: '中級 L2' },
+    complicate: { pos: 'v.', zh: '使複雜化', lv: '中級' },
+    complicated: { pos: 'adj.', zh: '複雜的', lv: '中級' },
+    comprehensive: { pos: 'adj.', zh: '詳盡的、全面的', lv: '中高級 L7' },
+    comprise: { pos: 'v.', zh: '包括、組成', lv: '中高級 L7' },
+    compromise: { pos: 'n./v.', zh: '妥協、折衷、讓步', lv: '中高級' },
+    concentrate: { pos: 'v.', zh: '專心、集中', lv: '中級 L4' },
+    concept: { pos: 'n.', zh: '概念', lv: '中級 L1' },
+    conceive: { pos: 'v.', zh: '構想、抱持(想法)', lv: '中高級 L10' },
+    conclude: { pos: 'v.', zh: '作出結論、結束', lv: '中級 L2' },
+    conduct: { pos: 'v./n.', zh: '執行、指揮；行為', lv: '中級 L2' },
+    conference: { pos: 'n.', zh: '會議、研討會', lv: '中級 L4' },
+    confine: { pos: 'v.', zh: '限制、監禁', lv: '中級 L9' },
+    consensus: { pos: 'n.', zh: '共識', lv: '中高級 L3' },
+    consequence: { pos: 'n.', zh: '結果、後果', lv: '中級 L2' },
+    consist: { pos: 'v.', zh: '在於、由…組成', lv: '中級 L1' },
+    consistent: { pos: 'adj.', zh: '持續的、一致的', lv: '中級' },
+    constant: { pos: 'adj.', zh: '連續不斷的、固定的', lv: '中級 L3' },
+    constitute: { pos: 'v.', zh: '組成、構成', lv: '中級 L1' },
+    constrain: { pos: 'v.', zh: '強迫、限制', lv: '中高級 L3' },
+    construct: { pos: 'v./n.', zh: '建造、組成；構想', lv: '中級 L2' },
+    consult: { pos: 'v.', zh: '諮詢、商議', lv: '中級 L5' },
+    consume: { pos: 'v.', zh: '消耗、花費、吃喝', lv: '中級 L2' },
+    contemporary: { pos: 'adj./n.', zh: '當代的；同時代人', lv: '中級 L8' },
+    context: { pos: 'n.', zh: '語境、上下文', lv: '中級 L1' },
+    contradict: { pos: 'v.', zh: '反駁、抵觸', lv: '中高級 L8' },
+    contrary: { pos: 'adj./n.', zh: '相反的；反面', lv: '中級 L7' },
+    contrast: { pos: 'n./v.', zh: '差異、對比', lv: '中級 L4' },
+    contribute: { pos: 'v.', zh: '貢獻、捐款、投稿', lv: '中級 L3' },
+    controversial: { pos: 'adj.', zh: '有爭議的', lv: '中高級 L9' },
+    convene: { pos: 'v.', zh: '召開、開會', lv: '中高級 L3' },
+    converse: { pos: 'v.', zh: '交談', lv: '中級 L9' },
+    conversely: { pos: 'adv.', zh: '相反地', lv: '中高級 L9' },
+    convert: { pos: 'v./n.', zh: '轉換、改變信仰', lv: '中高級 L7' },
+    convince: { pos: 'v.', zh: '使相信、說服', lv: '中級 L10' },
+    cooperate: { pos: 'v.', zh: '合作、配合', lv: '中級 L6' },
+    coordinate: { pos: 'v./adj./n.', zh: '協調、相配；座標', lv: '中高級 L3' },
+    corporate: { pos: 'adj.', zh: '公司的、法人的', lv: '中高級 L3' },
+    correspond: { pos: 'v.', zh: '一致、符合；通信', lv: '中級 L3' },
+    criterion: { pos: 'n.', zh: '標準、準則', lv: '中高級 L3' },
+    crucial: { pos: 'adj.', zh: '重要的、決定性的', lv: '中高級 L8' },
+    cycle: { pos: 'n./v.', zh: '循環；騎自行車', lv: '中級 L4' },
+    decade: { pos: 'n.', zh: '十年', lv: '中級 L7' },
+    decline: { pos: 'v.', zh: '減少、衰退；婉拒', lv: '中級 L5' },
+    deduce: { pos: 'v.', zh: '推論、演繹', lv: '中高級 L3' },
+    define: { pos: 'v.', zh: '下定義、規定', lv: '中級 L1' },
+    definite: { pos: 'adj.', zh: '肯定的', lv: '中級 L7' },
+    demonstrate: { pos: 'v.', zh: '證明、示範', lv: '中級 L3' },
+    denote: { pos: 'v.', zh: '象徵、意指', lv: '中高級 L8' },
+    derive: { pos: 'v.', zh: '來自、衍生、獲得', lv: '中高級 L1' },
+    despite: { pos: 'prep.', zh: '儘管', lv: '中級 L4' },
+    detect: { pos: 'v.', zh: '發現、查出', lv: '中級 L8' },
+    deteriorate: { pos: 'v.', zh: '變壞、惡化', lv: '中高級' },
+    deviate: { pos: 'v.', zh: '偏離、脫軌', lv: '中高級 L8' },
+    device: { pos: 'n.', zh: '裝置、設備', lv: '中級 L9' },
+    devote: { pos: 'v.', zh: '致力、用於', lv: '中級 L9' },
+    differentiate: { pos: 'v.', zh: '區分、使不同', lv: '中高級 L7' },
+    dimension: { pos: 'n.', zh: '尺寸；方面、面向', lv: '中高級 L4' },
+    diminish: { pos: 'v.', zh: '減少、削弱、貶損', lv: '中高級 L9' },
+    discriminate: { pos: 'v.', zh: '辨別；歧視', lv: '中高級 L6' },
+    displace: { pos: 'v.', zh: '取代、迫使離開', lv: '中高級 L8' },
+    distinct: { pos: 'adj.', zh: '不同的、明顯的', lv: '中級 L2' },
+    distort: { pos: 'v.', zh: '使變形、曲解', lv: '中高級 L9' },
+    distribute: { pos: 'v.', zh: '分配、發送', lv: '中級 L1' },
+    diverse: { pos: 'adj.', zh: '多元的、不同的', lv: '中高級 L6' },
+    domestic: { pos: 'adj.', zh: '家庭的；國內的', lv: '中級 L4' },
+    dominate: { pos: 'v.', zh: '支配、統治', lv: '中級 L3' },
+    draft: { pos: 'n./v.', zh: '草稿；起草', lv: '中級 L5' },
+    dynamic: { pos: 'adj.', zh: '有活力的、不斷變化的', lv: '中級 L7' },
+    economic: { pos: 'adj.', zh: '經濟的', lv: '中級 L1' },
+    economy: { pos: 'n.', zh: '經濟', lv: '中級 L1' },
+    edit: { pos: 'v.', zh: '編輯', lv: '中級 L6' },
+    eliminate: { pos: 'v.', zh: '排除、淘汰', lv: '中級 L7' },
+    emerge: { pos: 'v.', zh: '浮現、顯露', lv: '中級 L4' },
+    emphasis: { pos: 'n.', zh: '強調、重點', lv: '中級 L3' },
+    empirical: { pos: 'adj.', zh: '實證的、經驗主義的', lv: '中高級 L7' },
+    enable: { pos: 'v.', zh: '使能夠', lv: '中級 L5' },
+    encounter: { pos: 'v./n.', zh: '遭遇、遇到；偶遇', lv: '中級 L10' },
+    enforce: { pos: 'v.', zh: '實施、執行、強迫', lv: '中級 L5' },
+    enhance: { pos: 'v.', zh: '提高、增進', lv: '中級 L6' },
+    enormous: { pos: 'adj.', zh: '龐大的', lv: '中級 L10' },
+    ensure: { pos: 'v.', zh: '保證、確保', lv: '中級 L3' },
+    entity: { pos: 'n.', zh: '實體、獨立存在體', lv: '中高級 L5' },
+    equip: { pos: 'v.', zh: '裝備、配備', lv: '中級 L7' },
+    equivalent: { pos: 'adj./n.', zh: '相等的；相等物', lv: '中級 L5' },
+    erode: { pos: 'v.', zh: '腐蝕、侵蝕', lv: '中高級 L9' },
+    establish: { pos: 'v.', zh: '建立', lv: '中級 L1' },
+    estate: { pos: 'n.', zh: '地產、資產、莊園', lv: '中級 L6' },
+    estimate: { pos: 'v./n.', zh: '估計、估算', lv: '中級 L1' },
+    ethical: { pos: 'adj.', zh: '倫理的、道德的', lv: '中高級 L9' },
+    ethnic: { pos: 'adj.', zh: '種族的、民族的', lv: '中高級 L4' },
+    evaluate: { pos: 'v.', zh: '評估、評價', lv: '中級 L2' },
+    eventual: { pos: 'adj.', zh: '最終的', lv: '中級 L8' },
+    evidence: { pos: 'n./v.', zh: '證據；證明', lv: '中級 L1' },
+    evident: { pos: 'adj.', zh: '顯而易見的', lv: '中級 L1' },
+    evolution: { pos: 'n.', zh: '演化、演變', lv: '中級 L5' },
+    evolve: { pos: 'v.', zh: '演化、演變', lv: '中級 L5' },
+    exceed: { pos: 'v.', zh: '超出', lv: '中高級 L6' },
+    excel: { pos: 'v.', zh: '勝過、優於、表現傑出', lv: '中高級' },
+    exclude: { pos: 'v.', zh: '拒絕在外、排除', lv: '中高級 L3' },
+    exhibit: { pos: 'v./n.', zh: '展覽；表現出', lv: '中級 L8' },
+    expand: { pos: 'v.', zh: '擴展、擴大', lv: '中級 L5' },
+    explicit: { pos: 'adj.', zh: '詳盡的、明確的', lv: '中高級 L6' },
+    exploit: { pos: 'v.', zh: '剝削、利用、開採', lv: '中級 L8' },
+    expose: { pos: 'v.', zh: '暴露、揭露', lv: '中級 L5' },
+    facilitate: { pos: 'v.', zh: '使容易、促進', lv: '中高級 L5' },
+    federal: { pos: 'adj.', zh: '聯邦政府的', lv: '中級 L6' },
+    flexible: { pos: 'adj.', zh: '有彈性的', lv: '中級 L6' },
+    fluctuate: { pos: 'v.', zh: '波動、變動', lv: '中高級 L8' },
+    foundation: { pos: 'n.', zh: '基礎、基金會', lv: '中級 L7' },
+    framework: { pos: 'n.', zh: '架構、體系', lv: '中高級 L3' },
+    functional: { pos: 'adj.', zh: '實用的、功能的', lv: '中級 L1' },
+    fund: { pos: 'n./v.', zh: '資金、基金；資助', lv: '中級 L3' },
+    fundamental: { pos: 'adj.', zh: '根本的、基礎的', lv: '中級 L5' },
+    furthermore: { pos: 'adv.', zh: '而且、此外', lv: '中級 L6' },
+    generate: { pos: 'v.', zh: '造成、創造、產生', lv: '中高級 L5' },
+    global: { pos: 'adj.', zh: '全球的', lv: '中級 L7' },
+    globe: { pos: 'n.', zh: '地球、世界', lv: '中級 L7' },
+    grant: { pos: 'v./n.', zh: '准予；補助金', lv: '中級 L4' },
+    'grown-up': { pos: 'n.', zh: '成人', lv: '中級' },
+    guarantee: { pos: 'v./n.', zh: '保證、擔保', lv: '中級 L7' },
+    guideline: { pos: 'n.', zh: '指導方針', lv: '中高級 L8' },
+    harness: { pos: 'n./v.', zh: '馬具、輓具；利用', lv: '中高級' },
+    headquarters: { pos: 'n.', zh: '總部', lv: '中級' },
+    hence: { pos: 'adv.', zh: '因此', lv: '中級 L4' },
+    hierarchy: { pos: 'n.', zh: '階級制度', lv: '中高級 L7' },
+    highlight: { pos: 'v./n.', zh: '強調、使顯著', lv: '中高級 L8' },
+    hypothesis: { pos: 'n.', zh: '假設', lv: '中高級 L4' },
+    identical: { pos: 'adj.', zh: '完全相同的', lv: '中級 L7' },
+    identify: { pos: 'v.', zh: '確認、認出', lv: '中級 L1' },
+    ideology: { pos: 'n.', zh: '思想體系、意識形態', lv: '中高級 L7' },
+    ignorance: { pos: 'n.', zh: '無知、愚昧', lv: '中級 L6' },
+    ignorant: { pos: 'adj.', zh: '不知道的、無知的', lv: '中級 L6' },
+    illustrate: { pos: 'v.', zh: '說明、加插圖', lv: '中級 L3' },
+    immigrant: { pos: 'n.', zh: '移民', lv: '中級 L3' },
+    impact: { pos: 'n./v.', zh: '衝擊；產生影響', lv: '中級 L2' },
+    implement: { pos: 'v.', zh: '實施', lv: '中級 L4' },
+    implicit: { pos: 'adj.', zh: '不直接言明的、內含的', lv: '中高級 L8' },
+    imply: { pos: 'v.', zh: '暗指、說明', lv: '中級 L3' },
+    impose: { pos: 'v.', zh: '強加、徵(稅)', lv: '中級 L4' },
+    immediately: { pos: 'adv.', zh: '立即、直接地', lv: '中級' },
+    incentive: { pos: 'n.', zh: '鼓勵、誘因', lv: '中高級 L6' },
+    incident: { pos: 'n.', zh: '事件', lv: '中級 L6' },
+    incorporate: { pos: 'v.', zh: '包含、使併入', lv: '中高級 L6' },
+    induce: { pos: 'v.', zh: '勸說、誘使、引起', lv: '中高級 L8' },
+    inevitable: { pos: 'adj.', zh: '不可避免的', lv: '中級 L8' },
+    infant: { pos: 'n.', zh: '嬰兒', lv: '中級' },
+    infer: { pos: 'v.', zh: '推論', lv: '中級 L7' },
+    inference: { pos: 'n.', zh: '推論', lv: '中級 L7' },
+    infrastructure: { pos: 'n.', zh: '基礎建設', lv: '中高級 L8' },
+    inherent: { pos: 'adj.', zh: '固有的、內在的', lv: '中高級 L9' },
+    inhibit: { pos: 'v.', zh: '禁止、約束', lv: '中高級 L6' },
+    initial: { pos: 'adj./n.', zh: '起初的；首字母', lv: '中級 L3' },
+    initiate: { pos: 'v./n.', zh: '創始、開始實施', lv: '中高級 L6' },
+    injure: { pos: 'v.', zh: '受傷、傷害', lv: '中級 L2' },
+    input: { pos: 'n./v.', zh: '輸入、投入', lv: '中級 L6' },
+    insert: { pos: 'v.', zh: '插入', lv: '中級 L7' },
+    insight: { pos: 'n.', zh: '洞察力、領悟', lv: '中高級 L9' },
+    inspect: { pos: 'v.', zh: '檢查、審視', lv: '中級 L8' },
+    institute: { pos: 'n.', zh: '學院、協會', lv: '中級 L2' },
+    instruct: { pos: 'v.', zh: '教授、指示、命令', lv: '中級 L6' },
+    integral: { pos: 'adj.', zh: '必需的、完整的', lv: '中高級 L9' },
+    integrate: { pos: 'v.', zh: '合併、融入群體', lv: '中高級 L4' },
+    integrity: { pos: 'n.', zh: '誠實正直、完整', lv: '中高級 L10' },
+    intelligence: { pos: 'n.', zh: '智慧', lv: '中級 L6' },
+    intense: { pos: 'adj.', zh: '劇烈的、熱切的', lv: '中級 L8' },
+    interact: { pos: 'v.', zh: '互動', lv: '中級 L3' },
+    intermediate: { pos: 'adj.', zh: '中級的、中間的', lv: '中級 L9' },
+    internal: { pos: 'adj.', zh: '內部的、國內的', lv: '中級 L4' },
+    interpret: { pos: 'v.', zh: '詮釋、理解為', lv: '中級 L1' },
+    intervene: { pos: 'v.', zh: '干涉、介入', lv: '中高級 L7' },
+    intrinsic: { pos: 'adj.', zh: '固有的、內在的', lv: '中高級 L10' },
+    inventor: { pos: 'n.', zh: '發明者', lv: '中級' },
+    invest: { pos: 'v.', zh: '投資、投入時間', lv: '中級 L2' },
+    involve: { pos: 'v.', zh: '牽涉、包含、參加', lv: '中級 L1' },
+    isolate: { pos: 'v.', zh: '孤立、隔離', lv: '中級 L7' },
+    issue: { pos: 'n./v.', zh: '議題、問題；發行', lv: '中級 L1' },
+    journal: { pos: 'n.', zh: '報刊雜誌、日記', lv: '中級 L2' },
+    justify: { pos: 'v.', zh: '證明是正當的、辯護', lv: '中高級 L3' },
+    label: { pos: 'n./v.', zh: '標籤；歸為', lv: '中級 L4' },
+    labor: { pos: 'n./v.', zh: '勞動、勞工', lv: '中級 L1' },
+    layer: { pos: 'n.', zh: '層', lv: '中級 L3' },
+    lecture: { pos: 'n./v.', zh: '講課、演講', lv: '中級 L6' },
+    liberal: { pos: 'adj./n.', zh: '開明的、自由的', lv: '中級 L5' },
+    locate: { pos: 'v.', zh: '位於、確定位置', lv: '中級 L3' },
+    logic: { pos: 'n.', zh: '邏輯', lv: '中級 L5' },
+    madam: { pos: 'n.', zh: '夫人、女士', lv: '中級' },
+    manipulate: { pos: 'v.', zh: '操縱、控制', lv: '中高級 L8' },
+    margin: { pos: 'n.', zh: '邊緣、差距', lv: '中級 L5' },
+    mature: { pos: 'adj.', zh: '成熟的', lv: '中級 L9' },
+    media: { pos: 'n.', zh: '新聞媒體', lv: '中級 L7' },
+    mediate: { pos: 'v.', zh: '調解分歧、爭端', lv: '中高級 L9' },
+    medical: { pos: 'adj.', zh: '醫學的', lv: '中級 L5' },
+    mental: { pos: 'adj.', zh: '精神的、心理的', lv: '中級 L5' },
+    minimal: { pos: 'adj.', zh: '極小的、最小的', lv: '中高級 L9' },
+    minimum: { pos: 'adj./n.', zh: '最小的；最小值', lv: '中級 L6' },
+    ministry: { pos: 'n.', zh: '(政府的)部', lv: '中級 L6' },
+    modify: { pos: 'v.', zh: '略微修改', lv: '中高級 L5' },
+    monitor: { pos: 'v./n.', zh: '監視、檢查；顯示器', lv: '中級 L5' },
+    motivate: { pos: 'v.', zh: '激發、給…動機', lv: '中級 L6' },
+    mutual: { pos: 'adj.', zh: '互相的、共同的', lv: '中級 L9' },
+    network: { pos: 'n./v.', zh: '網路；連接成網路', lv: '中級 L5' },
+    nevertheless: { pos: 'adv.', zh: '儘管如此、然而', lv: '中級 L6' },
+    nonetheless: { pos: 'adv.', zh: '儘管如此', lv: '中級 L10' },
+    normal: { pos: 'adj.', zh: '正常的、標準的', lv: '中級 L2' },
+    notion: { pos: 'n.', zh: '觀念、看法', lv: '中高級 L5' },
+    notwithstanding: { pos: 'prep./adv.', zh: '雖然、儘管', lv: '中高級 L10' },
+    nuclear: { pos: 'adj.', zh: '核能的', lv: '中級 L8' },
+    objective: { pos: 'n./adj.', zh: '目的；客觀的', lv: '中級 L5' },
+    obtain: { pos: 'v.', zh: '獲得', lv: '中級 L2' },
+    obvious: { pos: 'adj.', zh: '明顯的', lv: '中級 L4' },
+    occupy: { pos: 'v.', zh: '佔用、忙於、佔領', lv: '中級 L4' },
+    odd: { pos: 'adj.', zh: '奇怪的', lv: '中級 L10' },
+    offset: { pos: 'v./n.', zh: '補償、抵銷', lv: '中高級 L8' },
+    ongoing: { pos: 'adj.', zh: '繼續進行的', lv: '中高級 L10' },
+    option: { pos: 'n.', zh: '選擇', lv: '中級 L4' },
+    organ: { pos: 'n.', zh: '器官；(此處指)風琴', lv: '中級' },
+    outcome: { pos: 'n.', zh: '結果', lv: '中級 L3' },
+    output: { pos: 'n.', zh: '產量、輸出', lv: '中級 L4' },
+    overall: { pos: 'adj./adv.', zh: '全面的；大致上', lv: '中級 L4' },
+    overlap: { pos: 'v./n.', zh: '重疊；重疊部分', lv: '中高級 L9' },
+    panel: { pos: 'n.', zh: '鑲板、專門小組', lv: '中級 L10' },
+    paragraph: { pos: 'n.', zh: '段落', lv: '中級 L8' },
+    parameter: { pos: 'n.', zh: '決定因素、規範', lv: '中高級 L4' },
+    participant: { pos: 'n.', zh: '參與者、參加者', lv: '中級 L2' },
+    participate: { pos: 'v.', zh: '參與、參加', lv: '中級 L2' },
+    passive: { pos: 'adj.', zh: '被動的、消極的', lv: '中級 L9' },
+    perceive: { pos: 'v.', zh: '意識到、注意到', lv: '中高級 L2' },
+    permission: { pos: 'n.', zh: '准許、許可', lv: '中級' },
+    percent: { pos: 'n.', zh: '百分比、百分之一', lv: '中級 L1' },
+    percentage: { pos: 'n.', zh: '百分率', lv: '中級 L1' },
+    persist: { pos: 'v.', zh: '堅持', lv: '中級 L10' },
+    perspective: { pos: 'n.', zh: '角度、觀點', lv: '中高級 L5' },
+    phase: { pos: 'n./v.', zh: '階段；分階段進行', lv: '中高級 L4' },
+    phenomenon: { pos: 'n.', zh: '現象', lv: '中級 L7' },
+    philosopher: { pos: 'n.', zh: '哲學家', lv: '中級 L3' },
+    philosophy: { pos: 'n.', zh: '哲學', lv: '中級 L3' },
+    physical: { pos: 'adj./n.', zh: '身體的、物質的', lv: '中級 L3' },
+    plausible: { pos: 'adj.', zh: '有道理的、可信的', lv: '中高級' },
+    portion: { pos: 'n.', zh: '份、部分', lv: '中級 L9' },
+    pose: { pos: 'v./n.', zh: '姿勢；引起(問題)', lv: '中級 L10' },
+    potential: { pos: 'adj./n.', zh: '潛在的；潛力', lv: '中級 L2' },
+    precede: { pos: 'v.', zh: '在…之前發生', lv: '中高級 L6' },
+    precise: { pos: 'adj.', zh: '精確的', lv: '中級 L5' },
+    predict: { pos: 'v.', zh: '預言、預測', lv: '中級 L4' },
+    predominant: { pos: 'adj.', zh: '顯著的、盛行的', lv: '中高級 L8' },
+    preliminary: { pos: 'adj./n.', zh: '初步的；預備措施', lv: '中高級 L9' },
+    presume: { pos: 'v.', zh: '假設、推定', lv: '中高級 L6' },
+    previous: { pos: 'adj.', zh: '先前的', lv: '中級 L2' },
+    prime: { pos: 'adj./n./v.', zh: '首位的；全盛時期', lv: '中級 L5' },
+    principal: { pos: 'adj./n.', zh: '最重要的；校長', lv: '中級 L4' },
+    prior: { pos: 'adj./n.', zh: '先前的', lv: '中高級 L4' },
+    priority: { pos: 'n.', zh: '優先權、優先事', lv: '中高級 L7' },
+    procedure: { pos: 'n.', zh: '程序、步驟', lv: '中級' },
+    proceed: { pos: 'v.', zh: '繼續進行、前進', lv: '中級 L1' },
+    process: { pos: 'n./v.', zh: '過程；處理、加工', lv: '中級 L1' },
+    professional: { pos: 'adj./n.', zh: '專業的；專家', lv: '中級 L4' },
+    prohibit: { pos: 'v.', zh: '以法令禁止', lv: '中級 L7' },
+    promote: { pos: 'v.', zh: '促進、推動', lv: '中級 L4' },
+    proportion: { pos: 'n.', zh: '部分、比例', lv: '中級 L3' },
+    prospective: { pos: 'adj.', zh: '可能的、潛在的', lv: '中高級 L8' },
+    psychological: { pos: 'adj.', zh: '心理的', lv: '中級 L5' },
+    psychology: { pos: 'n.', zh: '心理、心理學', lv: '中級 L5' },
+    publication: { pos: 'n.', zh: '出版、出版物', lv: '中級 L7' },
+    publish: { pos: 'v.', zh: '出版、刊載', lv: '中級 L3' },
+    pursue: { pos: 'v.', zh: '追趕、追求', lv: '中級 L5' },
+    qualitative: { pos: 'adj.', zh: '質量的、定性的', lv: '中高級 L9' },
+    quotation: { pos: 'n.', zh: '引文、語錄、報價', lv: '中高級 L7' },
+    quote: { pos: 'v./n.', zh: '引用、引述；引語', lv: '中級 L7' },
+    radical: { pos: 'adj./n.', zh: '徹底的、激進的', lv: '中級 L8' },
+    random: { pos: 'adj./n.', zh: '隨機的、隨意的', lv: '中高級 L8' },
+    ratio: { pos: 'n.', zh: '比例', lv: '中高級 L5' },
+    rational: { pos: 'adj.', zh: '合理的、理性的', lv: '中高級 L6' },
+    react: { pos: 'v.', zh: '反應', lv: '中級 L3' },
+    refine: { pos: 'v.', zh: '精煉、改進', lv: '中高級 L9' },
+    regime: { pos: 'n.', zh: '政權、組織方法', lv: '中高級 L4' },
+    regional: { pos: 'adj.', zh: '地方的、區域的', lv: '中級 L2' },
+    register: { pos: 'v./n.', zh: '註冊；登記(簿)', lv: '中級 L3' },
+    regulate: { pos: 'v.', zh: '規範、調節', lv: '中級 L2' },
+    reinforce: { pos: 'v.', zh: '加強、鞏固', lv: '中高級 L8' },
+    relax: { pos: 'v.', zh: '放鬆、放心', lv: '中級 L9' },
+    relaxation: { pos: 'n.', zh: '放鬆、消遣', lv: '中級 L9' },
+    release: { pos: 'v./n.', zh: '釋放、發行', lv: '中級 L7' },
+    relevant: { pos: 'adj.', zh: '相關的、有價值的', lv: '中高級 L2' },
+    relationship: { pos: 'n.', zh: '關係', lv: '中級' },
+    reluctant: { pos: 'adj.', zh: '不情願的', lv: '中級 L10' },
+    rely: { pos: 'v.', zh: '仰賴、信賴', lv: '中級 L3' },
+    remarkable: { pos: 'adj.', zh: '非凡的、顯著的', lv: '中級' },
+    remove: { pos: 'v.', zh: '去除、脫去', lv: '中級 L3' },
+    resolution: { pos: 'n.', zh: '決心、決議、解決', lv: '中級 L4' },
+    resolve: { pos: 'v.', zh: '解決、決心', lv: '中級 L4' },
+    resource: { pos: 'n.', zh: '資源', lv: '中級 L2' },
+    respond: { pos: 'v.', zh: '回應、回答', lv: '中級 L1' },
+    restore: { pos: 'v.', zh: '恢復、復原', lv: '中級 L8' },
+    restrain: { pos: 'v.', zh: '阻止、約束', lv: '中高級 L9' },
+    restrict: { pos: 'v.', zh: '限制、束縛', lv: '中級 L2' },
+    retain: { pos: 'v.', zh: '保留、留住', lv: '中級 L4' },
+    reveal: { pos: 'v.', zh: '顯示、透漏', lv: '中級 L6' },
+    revenue: { pos: 'n.', zh: '財政收入、收益', lv: '中高級 L5' },
+    reverse: { pos: 'v./n./adj.', zh: '顛倒、轉向；相反', lv: '中高級 L7' },
+    revolution: { pos: 'n.', zh: '革命', lv: '中級 L9' },
+    scholarship: { pos: 'n.', zh: '獎學金', lv: '中級' },
+    rigid: { pos: 'adj.', zh: '死板的、僵硬的', lv: '中高級 L9' },
+    route: { pos: 'n./v.', zh: '路線；按路線發送', lv: '中級 L9' },
+    scenario: { pos: 'n.', zh: '設想的情況、情節', lv: '中高級 L9' },
+    schedule: { pos: 'n./v.', zh: '行程、時刻表；預定', lv: '中級 L8' },
+    scheme: { pos: 'n./v.', zh: '體制、陰謀；密謀', lv: '中級 L3' },
+    scope: { pos: 'n.', zh: '範圍、能力範圍', lv: '中高級 L6' },
+    scrutiny: { pos: 'n.', zh: '仔細檢查', lv: '中高級' },
+    sector: { pos: 'n.', zh: '部門、分區', lv: '中級 L1' },
+    secure: { pos: 'v./adj.', zh: '保護；安全的', lv: '中級 L2' },
+    sequence: { pos: 'n.', zh: '一系列、次序', lv: '中高級 L3' },
+    series: { pos: 'n.', zh: '系列、連續', lv: '中級 L4' },
+    sex: { pos: 'n.', zh: '性別、性', lv: '中級 L3' },
+    shift: { pos: 'v./n.', zh: '變換、輪班；轉移', lv: '中級 L3' },
+    significant: { pos: 'adj.', zh: '顯著的、重大的', lv: '中級 L1' },
+    simulate: { pos: 'v.', zh: '假裝、冒充、模擬', lv: '中高級 L7' },
+    site: { pos: 'n.', zh: '位址、網站', lv: '中級 L2' },
+    sole: { pos: 'adj./n.', zh: '唯一的', lv: '中高級 L7' },
+    somewhat: { pos: 'adv.', zh: '有點、稍微', lv: '中級 L7' },
+    specific: { pos: 'adj.', zh: '特定的、明確的', lv: '中級 L1' },
+    specify: { pos: 'v.', zh: '具體說明、明確規定', lv: '中高級 L3' },
+    sphere: { pos: 'n.', zh: '球體、範圍、領域', lv: '中高級 L9' },
+    stable: { pos: 'adj./n.', zh: '穩定的、牢固的', lv: '中級 L5' },
+    statistic: { pos: 'n.', zh: '統計數字、統計資料', lv: '中高級 L4' },
+    status: { pos: 'n.', zh: '地位、狀況', lv: '中級 L4' },
+    straightforward: { pos: 'adj.', zh: '簡單易懂的、坦誠的', lv: '中高級 L10' },
+    strategic: { pos: 'adj.', zh: '戰略性的', lv: '中高級 L2' },
+    strategy: { pos: 'n.', zh: '策略、戰略', lv: '中級 L2' },
+    structure: { pos: 'n./v.', zh: '結構、建築物；組織', lv: '中級 L1' },
+    submit: { pos: 'v.', zh: '提交、屈服', lv: '中高級 L7' },
+    subordinate: { pos: 'n./adj./v.', zh: '部屬；從屬的', lv: '中高級 L9' },
+    subsequent: { pos: 'adj.', zh: '隨後的、後來的', lv: '中高級 L4' },
+    subsidiary: { pos: 'n./adj.', zh: '子公司；輔助的', lv: '中高級 L6' },
+    subsidy: { pos: 'n.', zh: '補貼、補助金', lv: '中高級 L6' },
+    substitute: { pos: 'n./v.', zh: '代替的人(物)；代替', lv: '中級 L5' },
+    succession: { pos: 'n.', zh: '連續、繼承', lv: '中高級 L7' },
+    sufficient: { pos: 'adj.', zh: '充足的、足夠的', lv: '中級 L3' },
+    sum: { pos: 'n./v.', zh: '總和；總結', lv: '中級 L4' },
+    summary: { pos: 'n.', zh: '概要、總結', lv: '中級 L4' },
+    survey: { pos: 'n./v.', zh: '(民意)調查；審視', lv: '中級 L2' },
+    survival: { pos: 'n.', zh: '生存、存活', lv: '中級 L7' },
+    suspend: { pos: 'v.', zh: '懸掛、中止、暫停', lv: '中級 L9' },
+    sustain: { pos: 'v.', zh: '維持、遭受', lv: '中高級 L5' },
+    sustainable: { pos: 'adj.', zh: '可持續的', lv: '中高級' },
+    tap: { pos: 'v./n.', zh: '輕拍、輕敲', lv: '中級' },
+    technical: { pos: 'adj.', zh: '技術的、專門的', lv: '中級 L3' },
+    technique: { pos: 'n.', zh: '技巧、工藝', lv: '中級 L3' },
+    technological: { pos: 'adj.', zh: '科技的', lv: '中級 L3' },
+    technology: { pos: 'n.', zh: '科技', lv: '中級 L3' },
+    temporary: { pos: 'adj.', zh: '暫時的', lv: '中級 L9' },
+    tense: { pos: 'adj./v.', zh: '繃緊的、緊張的', lv: '中級 L8' },
+    terminal: { pos: 'n./adj.', zh: '終點、終站；末期的', lv: '中級 L8' },
+    terminate: { pos: 'v.', zh: '結束、終止', lv: '中高級 L8' },
+    text: { pos: 'n.', zh: '正文、文本', lv: '中級 L2' },
+    theme: { pos: 'n.', zh: '主題', lv: '中級 L8' },
+    theory: { pos: 'n.', zh: '學說、理論、看法', lv: '中級 L1' },
+    thereby: { pos: 'adv.', zh: '因此、從而', lv: '中高級 L8' },
+    thesis: { pos: 'n.', zh: '學位論文', lv: '中高級 L7' },
+    tough: { pos: 'adj./n.', zh: '強硬的、困難的；惡棍', lv: '中級' },
+    transfer: { pos: 'n./v.', zh: '調動、搬遷', lv: '中級 L2' },
+    transform: { pos: 'v.', zh: '改變、改造', lv: '中級 L6' },
+    transmission: { pos: 'n.', zh: '傳送、傳染、播送', lv: '中高級 L7' },
+    transport: { pos: 'n./v.', zh: '運輸、交通工具', lv: '中級 L6' },
+    transportation: { pos: 'n.', zh: '運輸', lv: '中級 L6' },
+    trend: { pos: 'n.', zh: '趨勢', lv: '中級 L5' },
+    trigger: { pos: 'n./v.', zh: '扳機、誘因；觸發', lv: '中高級 L9' },
+    ultimate: { pos: 'adj./n.', zh: '最後的、極端的', lv: '中高級 L7' },
+    undergo: { pos: 'v.', zh: '經歷、遭受', lv: '中高級 L10' },
+    underlie: { pos: 'v.', zh: '構成的基礎', lv: '中高級 L6' },
+    undertake: { pos: 'v.', zh: '承擔、從事', lv: '中級 L4' },
+    unify: { pos: 'v.', zh: '統一、使成一體', lv: '中高級 L9' },
+    valid: { pos: 'adj.', zh: '有效的、合理的', lv: '中級/中高級 L3' },
+    vary: { pos: 'v.', zh: '不同、相異', lv: '中級 L1' },
+    vehicle: { pos: 'n.', zh: '交通工具', lv: '中級 L8' },
+    version: { pos: 'n.', zh: '版本、說法', lv: '中級 L5' },
+    via: { pos: 'prep.', zh: '經由、通過', lv: '中高級 L8' },
+    victim: { pos: 'n.', zh: '罹難者、受害者', lv: '中級' },
+    violate: { pos: 'v.', zh: '違反、侵犯', lv: '中級 L9' },
+    virtual: { pos: 'adj.', zh: '虛擬的', lv: '中高級 L8' },
+    visible: { pos: 'adj.', zh: '可見的', lv: '中級 L7' },
+    vision: { pos: 'n.', zh: '視力、眼光、憧憬', lv: '中級 L9' },
+    visual: { pos: 'adj.', zh: '視覺的', lv: '中級 L8' },
+    voluntary: { pos: 'adj.', zh: '志願的、自願的', lv: '中級 L7' },
+    vulnerable: { pos: 'adj.', zh: '易受傷的、脆弱的', lv: '中高級' },
+    welfare: { pos: 'n./adj.', zh: '幸福、福利', lv: '中級 L5' },
+    whereas: { pos: 'conj.', zh: '然而、但是', lv: '中高級 L5' },
+    whereby: { pos: 'adv.', zh: '憑此、藉以', lv: '中高級 L10' },
+    widespread: { pos: 'adj.', zh: '普遍的、廣泛的', lv: '中級 L8' }
+  };
 
   function ensureLibQueueState() {
-    if (!state.libQueue) state.libQueue = { current: null, next: null };
+    if (!state.libQueue) state.libQueue = { current: null, next: null, words7: [], words7Done: {} };
+    if (!Array.isArray(state.libQueue.words7)) state.libQueue.words7 = [];
+    if (!state.libQueue.words7Done) state.libQueue.words7Done = {};
     if (!state.libraryRewarded) state.libraryRewarded = {};
+  }
+
+  function extractVocabFromText(text) {
+    const matches = String(text || '').toLowerCase().match(/[a-z]+(?:-[a-z]+)*/g) || [];
+    const seen = new Set();
+    const res = [];
+    const resolveWord = (w) => {
+      if (HI_PDF_DICT[w]) return w;
+      if (w.endsWith('s') && HI_PDF_DICT[w.slice(0, -1)]) return w.slice(0, -1);
+      if (w.endsWith('es') && HI_PDF_DICT[w.slice(0, -2)]) return w.slice(0, -2);
+      if (w.endsWith('ed') && HI_PDF_DICT[w.slice(0, -2)]) return w.slice(0, -2);
+      if (w.endsWith('ed') && HI_PDF_DICT[w.slice(0, -1)]) return w.slice(0, -1);
+      if (w.endsWith('ing') && HI_PDF_DICT[w.slice(0, -3)]) return w.slice(0, -3);
+      if (w.endsWith('ing') && w.length > 5 && w[w.length - 4] === w[w.length - 5] && HI_PDF_DICT[w.slice(0, -4)]) return w.slice(0, -4);
+      if (w.endsWith('led') && HI_PDF_DICT[w.slice(0, -3)]) return w.slice(0, -3);
+      if (w === 'madame' && HI_PDF_DICT['madam']) return 'madam';
+      return null;
+    };
+    matches.forEach(rawWord => {
+      if (rawWord.length < 3 || STOP_WORDS.has(rawWord)) return;
+      const base = resolveWord(rawWord);
+      if (base && !seen.has(base)) {
+        seen.add(base);
+        const info = HI_PDF_DICT[base];
+        if (info && (info.lv.includes('中高級') || info.lv.includes('中級'))) {
+          res.push({
+            en: base,
+            inTable: true,
+            zh: info.zh,
+            lv: info.lv,
+            pos: info.pos,
+            selected: true
+          });
+        }
+      }
+    });
+    res.sort((a, b) => {
+      const aHi = a.lv.includes('中高級') ? 1 : 0;
+      const bHi = b.lv.includes('中高級') ? 1 : 0;
+      return bHi - aHi;
+    });
+    return res;
+  }
+
+  function renderExtractorChips() {
+    const box = document.getElementById('extractor-result-box');
+    const chips = document.getElementById('extractor-chips');
+    const label = document.getElementById('extractor-count-label');
+    if (!box || !chips || !label) return;
+    if (extractedWordList.length === 0) {
+      box.classList.add('hidden');
+      return;
+    }
+    box.classList.remove('hidden');
+    const selCount = extractedWordList.filter(x => x.selected).length;
+    label.textContent = `已比對兩份字表，共擷取 ${extractedWordList.length} 個「中高級／中級」單字（已勾選 ${selCount} 字，將平分至 7 天）`;
+    chips.innerHTML = '';
+    extractedWordList.forEach((item, idx) => {
+      const isHi = item.lv.includes('中高級');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `px-2.5 py-1 rounded-full text-xs font-bold border transition flex items-center gap-1 ${
+        item.selected
+          ? (isHi ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-amber-500 text-white border-amber-600')
+          : 'bg-white text-slate-500 border-slate-300 line-through'
+      }`;
+      btn.innerHTML = `<span>${item.en}</span><span class="text-[10px] opacity-90">(${item.lv})</span>`;
+      btn.title = `${item.pos} ${item.zh}｜${item.lv}`;
+      btn.addEventListener('click', () => {
+        extractedWordList[idx].selected = !extractedWordList[idx].selected;
+        renderExtractorChips();
+      });
+      chips.appendChild(btn);
+    });
   }
 
   function openLibDb() {
@@ -1124,6 +1677,7 @@ document.addEventListener('DOMContentLoaded', () => {
       r.onerror = () => rej(r.error);
     });
   }
+
   async function saveLibFile(rec) { const db = await openLibDb(); return new Promise((res, rej) => { const tx = db.transaction(LIB_STORE_NAME, 'readwrite'); tx.objectStore(LIB_STORE_NAME).put(rec); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
   async function getAllLibFiles() { const db = await openLibDb(); return new Promise((res, rej) => { const tx = db.transaction(LIB_STORE_NAME, 'readonly'); const rq = tx.objectStore(LIB_STORE_NAME).getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error); }); }
   async function deleteLibFile(id) { const db = await openLibDb(); return new Promise((res, rej) => { const tx = db.transaction(LIB_STORE_NAME, 'readwrite'); tx.objectStore(LIB_STORE_NAME).delete(id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
@@ -1136,6 +1690,53 @@ document.addEventListener('DOMContentLoaded', () => {
   function revokeActiveBlobUrls() {
     activeBlobUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
     activeBlobUrls = [];
+  }
+
+  async function renderPdfWithCanvas(blob, container) {
+    if (!window.pdfjsLib) {
+      container.innerHTML = `<div class="p-4 text-center text-xs font-bold text-rose-600">PDF 閱讀器元件載入中，請點上方「新視窗開啟」檢視。</div>`;
+      return;
+    }
+    try {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const arrayBuffer = await blob.arrayBuffer();
+      const pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let pageNum = 1;
+      const total = pdfDoc.numPages;
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 bg-slate-100 rounded-t-xl border-b border-slate-200">
+          <button type="button" class="pdf-prev px-3 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">◀ 上一頁</button>
+          <span class="pdf-page-info text-xs font-black text-slate-700">第 1 / ${total} 頁</span>
+          <button type="button" class="pdf-next px-3 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">下一頁 ▶</button>
+        </div>
+        <div class="p-2 bg-slate-200/60 rounded-b-xl overflow-auto max-h-[600px] flex justify-center">
+          <canvas class="pdf-canvas rounded shadow bg-white max-w-full h-auto"></canvas>
+        </div>`;
+
+      const canvas = container.querySelector('.pdf-canvas');
+      const ctx = canvas.getContext('2d');
+      const info = container.querySelector('.pdf-page-info');
+      const btnPrev = container.querySelector('.pdf-prev');
+      const btnNext = container.querySelector('.pdf-next');
+
+      const drawPage = async (num) => {
+        const page = await pdfDoc.getPage(num);
+        const viewport = page.getViewport({ scale: 1.5 });
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        info.textContent = `第 ${num} / ${total} 頁`;
+        btnPrev.disabled = num <= 1;
+        btnNext.disabled = num >= total;
+      };
+
+      btnPrev.addEventListener('click', () => { if (pageNum > 1) { pageNum--; drawPage(pageNum); } });
+      btnNext.addEventListener('click', () => { if (pageNum < total) { pageNum++; drawPage(pageNum); } });
+      drawPage(1);
+    } catch (err) {
+      container.innerHTML = `<div class="p-4 text-center text-xs font-bold text-rose-600">無法直接預覽此 PDF，請點上方「新視窗開啟」或「下載」閱讀。</div>`;
+    }
   }
 
   async function deleteEntireFolder(folderName) {
@@ -1173,6 +1774,49 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const words7 = Array.isArray(state.libQueue.words7) ? state.libQueue.words7 : [];
+    const totalWords = words7.reduce((s, d) => s + (Array.isArray(d) ? d.length : 0), 0);
+    let wordsSectionHtml = '';
+    if (totalWords > 0) {
+      const dayLabels = ['Day 1 (週一)', 'Day 2 (週二)', 'Day 3 (週三)', 'Day 4 (週四)', 'Day 5 (週五)', 'Day 6 (週六)', 'Day 7 (週日)'];
+      const curList = Array.isArray(words7[activeLibDay]) ? words7[activeLibDay] : [];
+      const tabsHtml = dayLabels.map((lbl, idx) => {
+        const cnt = Array.isArray(words7[idx]) ? words7[idx].length : 0;
+        const isAct = idx === activeLibDay;
+        return `<button type="button" data-libday="${idx}" class="btn-lib-day shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border btn-exec ${isAct ? 'bg-slate-900 text-amber-300 border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">${lbl} (${cnt})</button>`;
+      }).join('');
+      const cardsHtml = curList.length === 0
+        ? `<div class="text-xs text-slate-500 font-bold text-center py-3">這一天沒有分配單字。</div>`
+        : curList.map(w => {
+            const done = !!state.libQueue.words7Done[w];
+            const info = HI_PDF_DICT[w] || null;
+            return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${done ? 'bg-emerald-50 border-emerald-300' : (info ? 'bg-indigo-50/60 border-indigo-200' : 'bg-white border-slate-200')}">
+              <div class="flex items-center gap-2 min-w-0">
+                <button type="button" data-say="${w}" class="btn-lib-say w-7 h-7 rounded-full bg-sky-100 text-sky-700 text-xs flex items-center justify-center shrink-0">🔊</button>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-cute font-black text-sm text-slate-900 truncate ${done ? 'line-through text-emerald-700' : ''}">${w}</span>
+                    ${info ? `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">${info.lv}</span>` : ''}
+                  </div>
+                  ${info ? `<div class="text-[10px] font-bold text-slate-600 truncate">${info.pos} ${info.zh}</div>` : ''}
+                </div>
+              </div>
+              <button type="button" data-done="${w}" class="btn-lib-done px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${done ? 'bg-emerald-500 text-white' : 'bg-amber-100 text-amber-800'}">${done ? '✅ 已背' : '標記已背'}</button>
+            </div>`;
+          }).join('');
+      wordsSectionHtml = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-black text-slate-900">📝 書櫃匯出單字（共 ${totalWords} 字，已平分 7 天）</span>
+            <button type="button" id="btn-clear-lib-words" class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 text-[11px] font-bold border border-rose-200">清除單字</button>
+          </div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${tabsHtml}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${cardsHtml}</div>
+        </div>`;
+    } else {
+      wordsSectionHtml = `<div class="p-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-xs font-bold text-slate-500 text-center">尚未從故事書庫匯出單字！點「📂 開啟閱讀」後即可貼上文章自動辨識單字並平分 7 天。</div>`;
+    }
+
     body.innerHTML = `
       <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800">
         <span>📌 當週書櫃：${cur}${nxt ? `　｜　⏭️ 下週：${nxt}` : ''}</span>
@@ -1180,9 +1824,44 @@ document.addEventListener('DOMContentLoaded', () => {
           <button type="button" id="btn-home-open-lib" class="px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-bold btn-exec">📂 開啟閱讀</button>
           <button type="button" id="btn-home-del-lib" class="px-3 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-bold btn-exec">🗑️ 刪除當週</button>
         </div>
-      </div>`;
+      </div>
+      ${wordsSectionHtml}`;
     body.querySelector('#btn-home-open-lib').addEventListener('click', () => switchTab('library'));
     body.querySelector('#btn-home-del-lib').addEventListener('click', () => deleteEntireFolder(cur));
+    const clrBtn = body.querySelector('#btn-clear-lib-words');
+    if (clrBtn) {
+      clrBtn.addEventListener('click', () => {
+        state.libQueue.words7 = [];
+        state.libQueue.words7Done = {};
+        activeLibDay = 0;
+        saveState();
+        renderHomeLibraryCard();
+        showToast('已清除當週書櫃的 7 天單字', '🗑️');
+      });
+    }
+    body.querySelectorAll('.btn-lib-day').forEach(b => {
+      b.addEventListener('click', () => {
+        activeLibDay = parseInt(b.dataset.libday, 10) || 0;
+        renderHomeLibraryCard();
+      });
+    });
+    body.querySelectorAll('.btn-lib-say').forEach(b => {
+      b.addEventListener('click', () => speak(b.dataset.say));
+    });
+    body.querySelectorAll('.btn-lib-done').forEach(b => {
+      b.addEventListener('click', () => {
+        const w = b.dataset.done;
+        if (state.libQueue.words7Done[w]) {
+          delete state.libQueue.words7Done[w];
+        } else {
+          state.libQueue.words7Done[w] = true;
+          state.coins = (state.coins || 0) + 1;
+          showToast(`已熟記「${w}」+1 🪙`, '✅');
+        }
+        saveState();
+        renderHomeLibraryCard();
+      });
+    });
   }
 
   async function renderLibrary() {
@@ -1240,8 +1919,9 @@ document.addEventListener('DOMContentLoaded', () => {
             row.innerHTML = `<div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-800 truncate">🎧 ${f.name}</span><button type="button" class="d text-xs text-rose-500">🗑️</button></div><audio controls class="w-full h-9" src="${url}"></audio>`;
             aEl.appendChild(row);
           } else {
-            row.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-2"><span class="text-xs font-bold text-slate-800 truncate">📄 ${f.name}</span><div class="flex items-center gap-1.5"><a href="${url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white text-slate-700 text-[11px] font-bold border border-slate-200">新視窗開啟</a><a href="${url}" download="${f.name}" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-bold">下載</a><button type="button" class="d text-xs text-rose-500 px-1">🗑️</button></div></div><iframe src="${url}" class="w-full h-[420px] rounded-xl border border-slate-200 bg-white"></iframe>`;
+            row.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-2"><span class="text-xs font-bold text-slate-800 truncate">📄 ${f.name}</span><div class="flex items-center gap-1.5"><a href="${url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white text-slate-700 text-[11px] font-bold border border-slate-200">新視窗開啟</a><a href="${url}" download="${f.name}" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-bold">下載</a><button type="button" class="d text-xs text-rose-500 px-1">🗑️</button></div></div><div class="pdf-viewer-box rounded-xl border border-slate-200 bg-white overflow-hidden"><div class="p-4 text-center text-xs font-bold text-slate-500">⏳ 正在載入 PDF...</div></div>`;
             pEl.appendChild(row);
+            renderPdfWithCanvas(f.blob, row.querySelector('.pdf-viewer-box'));
           }
           row.querySelector('.d').addEventListener('click', async () => {
             await deleteLibFile(f.id);
@@ -1311,15 +1991,106 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`成功匯入 ${pdfs.length} 個 PDF 與 ${audios.length} 個音檔到「${targetFolder}」！`, '📚');
     renderLibrary(); renderHomeLibraryCard();
   });
-  document.getElementById('btn-close-viewer').addEventListener('click', () => {
-    activeFolderName = null; revokeActiveBlobUrls();
-    document.getElementById('library-viewer').classList.add('hidden');
+
+  async function extractTextFromActiveFolderPdf(scanAllFolders = true) {
+    if (!window.pdfjsLib) return '';
+    try {
+      const files = await getAllLibFiles();
+      const pdfs = (files || []).filter(f =>
+        f.kind === 'pdf' && f.blob && (scanAllFolders || !activeFolderName || f.folder === activeFolderName)
+      );
+      if (pdfs.length === 0) return '';
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      let fullText = '';
+      for (const f of pdfs) {
+        try {
+          const ab = await f.blob.arrayBuffer();
+          const pdfDoc = await window.pdfjsLib.getDocument({ data: ab }).promise;
+          const totalPages = pdfDoc.numPages;
+          for (let p = 1; p <= totalPages; p++) {
+            const page = await pdfDoc.getPage(p);
+            const content = await page.getTextContent();
+            fullText += ' ' + content.items.map(it => it.str || '').join(' ');
+          }
+        } catch (fileErr) {
+          console.warn('略過無法讀取的 PDF：', f.name, fileErr);
+        }
+      }
+      return fullText.trim();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  document.getElementById('btn-extract-words').addEventListener('click', async () => {
+    const inputEl = document.getElementById('extractor-text-input');
+    let raw = (inputEl.value || '').trim();
+    if (!raw) {
+      showToast('⏳ 正在自動讀取所有已匯入的 PDF 內文並辨識單字...', '📄');
+      raw = await extractTextFromActiveFolderPdf(true);
+      if (raw) {
+        inputEl.value = raw.slice(0, 3000);
+      } else {
+        return showToast('找不到可辨識的 PDF 文字，請直接貼上英文文章或單字表喔！', '⚠️');
+      }
+    }
+    extractedWordList = extractVocabFromText(raw);
+    if (extractedWordList.length === 0) {
+      return showToast('沒有辨識到符合「中高級／中級」字表的單字喔！', '⚠️');
+    }
+    renderExtractorChips();
+    showToast(`已依兩份字表辨識出 ${extractedWordList.length} 個中高級／中級單字！`, '✨');
   });
-  document.getElementById('btn-viewer-done').addEventListener('click', () => {
-    if (!activeFolderName || state.libraryRewarded[activeFolderName]) return;
-    state.libraryRewarded[activeFolderName] = true; state.coins += 2; saveState();
-    showToast(`🎉 讀完「${activeFolderName}」獲得 +2 🪙 金幣！`, '✨');
-    renderLibrary();
+
+  const btnExtractAllPdfs = document.getElementById('btn-extract-all-pdfs');
+  if (btnExtractAllPdfs) {
+    btnExtractAllPdfs.addEventListener('click', async () => {
+      const inputEl = document.getElementById('extractor-text-input');
+      showToast('⏳ 正在掃描所有已匯入的 PDF 檔案...', '📚');
+      const raw = await extractTextFromActiveFolderPdf(true);
+      if (!raw) {
+        return showToast('目前書庫中找不到可讀取文字的 PDF 檔案喔！', '⚠️');
+      }
+      if (inputEl) inputEl.value = raw.slice(0, 3000);
+      extractedWordList = extractVocabFromText(raw);
+      if (extractedWordList.length === 0) {
+        return showToast('已掃描全部 PDF，但沒有辨識到符合「中高級／中級」字表的單字。', '⚠️');
+      }
+      renderExtractorChips();
+      showToast(`✅ 已掃描全部 PDF，辨識出 ${extractedWordList.length} 個中高級／中級單字！`, '✨');
+    });
+  }
+
+  const btnExtHiOnly = document.getElementById('btn-ext-hi-only');
+  if (btnExtHiOnly) {
+    btnExtHiOnly.addEventListener('click', () => {
+      extractedWordList.forEach(x => { x.selected = !!x.inTable; });
+      renderExtractorChips();
+      showToast('已只勾選 GEPT 中高級字表中的單字！', '🎯');
+    });
+  }
+  document.getElementById('btn-ext-select-all').addEventListener('click', () => {
+    extractedWordList.forEach(x => { x.selected = true; });
+    renderExtractorChips();
+  });
+  document.getElementById('btn-ext-clear-all').addEventListener('click', () => {
+    extractedWordList.forEach(x => { x.selected = false; });
+    renderExtractorChips();
+  });
+  document.getElementById('btn-export-7days').addEventListener('click', () => {
+    const chosen = extractedWordList.filter(x => x.selected).map(x => x.en);
+    if (chosen.length === 0) return showToast('請至少勾選 1 個單字喔！', '⚠️');
+    ensureLibQueueState();
+    const buckets = [[], [], [], [], [], [], []];
+    chosen.forEach((w, idx) => { buckets[idx % 7].push(w); });
+    state.libQueue.words7 = buckets;
+    state.libQueue.words7Done = {};
+    if (activeFolderName) state.libQueue.current = activeFolderName;
+    activeLibDay = 0;
+    saveState();
+    renderHomeLibraryCard();
+    showToast(`已將 ${chosen.length} 個單字平分 7 天匯出到首頁！`, '📤');
+    switchTab('home');
   });
   document.getElementById('btn-open-daily-log').addEventListener('click', openDailyLogModal);
   document.getElementById('btn-close-daily-log').addEventListener('click', () => document.getElementById('daily-log-modal').classList.add('hidden'));
